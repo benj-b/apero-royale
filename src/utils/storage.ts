@@ -23,7 +23,7 @@ function persisted<T>(key: string, initial: T): Ref<T> {
         // Stockage indisponible : le jeu continue sans sauvegarde
       }
     },
-    { deep: true },
+    { deep: true, immediate: true }, // immediate : le tirage de départ est sauvegardé aussi
   )
   return state
 }
