@@ -1,179 +1,196 @@
 <template>
-  <div class="outer-container">
-    <div class="container">
-      <h1 class="question">
-        {{ currentPlayer }}, tu préfères {{ currentQuestion.choix1 }} ou
-        {{ currentQuestion.choix2 }} ?
-      </h1>
-      <div class="buttons">
-        <button class="choice-button" @click="chooseOption">
-          {{ currentQuestion.choix1 }}
+  <AppScreen title="Tu préfères ?" back-label="Quitter" @back="quitGame(session.drinks)">
+    <h1 class="heading">{{ currentPlayer }}, tu préfères…</h1>
+
+    <Transition name="deal" mode="out-in">
+      <div :key="turnKey" class="card">
+        <button class="option option-a" @click="nextTurn">
+          <span class="corner" :aria-label="`Tour ${session.round} sur ${rounds}`">
+            {{ session.round }}<small>/{{ rounds }}</small>
+          </span>
+          {{ capitalize(question.choix1) }}
         </button>
-        <button class="choice-button" @click="chooseOption">
-          {{ currentQuestion.choix2 }}
+        <span class="or">ou</span>
+        <button class="option option-b" @click="nextTurn">
+          {{ capitalize(question.choix2) }}
+          <span class="corner corner-end" aria-hidden="true">
+            {{ session.round }}<small>/{{ rounds }}</small>
+          </span>
         </button>
       </div>
-      <button class="drink-button" @click="drink">
-        Je bois {{ currentQuestion.drinks }} gorgées !
+    </Transition>
+
+    <template #footer>
+      <button class="btn btn-secondary" @click="drink">
+        Je refuse, je bois {{ question.drinks }} gorgées
       </button>
-      <p class="round-info">Round {{ currentRound }} / {{ totalRounds }}</p>
-    </div>
-  </div>
+    </template>
+  </AppScreen>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
-import tupreferes_soft from '@/assets/tupreferes_soft.json'
-import tupreferes_hot from '@/assets/tupreferes_hot.json'
+<script setup lang="ts">
+import { computed } from 'vue'
+import soft from '@/assets/tupreferes_soft.json'
+import hot from '@/assets/tupreferes_hot.json'
 import { useGameStore } from '@/stores/useGameStore'
+import { useGameUtils } from '@/utils/gameUtils'
+import { gameSession } from '@/utils/storage'
+import AppScreen from '@/components/AppScreen.vue'
 
-export default defineComponent({
-  name: 'TuPreferes',
-  setup() {
-    const gameStore = useGameStore()
-    const router = useRouter()
+const { players, rounds, difficulty } = useGameStore()
+const { quitGame, finishGame } = useGameUtils('tu-preferes')
 
-    // Récupérer les paramètres de la route
-    const players = ref(gameStore.players)
-    const totalRounds = ref(gameStore.rounds)
-    const difficulty = ref(gameStore.difficulty)
+const questions = difficulty === 'soft' ? soft : hot
 
-    const questions = difficulty.value === 'soft' ? tupreferes_soft : tupreferes_hot
-
-    const currentRound = ref(1) // Initialiser le round actuel à 1
-    const currentPlayerIndex = ref(0) // Index du joueur actuel
-    const currentQuestion = ref({
-      choix1: '',
-      choix2: '',
-      difficulty: '',
-      drinks: 0,
-    })
-
-    const currentPlayer = ref('')
-    const playerDrinks = ref<Record<string, number>>({})
-    const usedIndices = ref(new Set<number>()) // Ensemble des indices déjà utilisés
-
-    const loadQuestion = () => {
-      if (usedIndices.value.size >= questions.length) {
-        usedIndices.value.clear() // Réinitialiser si toutes les questions ont été posées
-      }
-
-      let randomIndex
-      do {
-        randomIndex = Math.floor(Math.random() * questions.length)
-        console.log('randomIndex', randomIndex)
-      } while (usedIndices.value.has(randomIndex))
-
-      console.log('usedIndices', usedIndices.value)
-      usedIndices.value.add(randomIndex)
-      currentQuestion.value = questions[randomIndex]
-    }
-
-    const nextTurn = () => {
-      if (currentPlayerIndex.value < players.value.length - 1) {
-        currentPlayerIndex.value++
-      } else {
-        currentPlayerIndex.value = 0
-        currentRound.value++
-      }
-
-      if (currentRound.value > totalRounds.value) {
-        router.push({
-          path: '/recap',
-          query: { playerDrinks: JSON.stringify(playerDrinks.value) },
-        })
-      } else {
-        currentPlayer.value = players.value[currentPlayerIndex.value]
-        loadQuestion()
-      }
-    }
-
-    const chooseOption = () => {
-      nextTurn()
-    }
-
-    const drink = () => {
-      playerDrinks.value[currentPlayer.value] =
-        (playerDrinks.value[currentPlayer.value] || 0) + currentQuestion.value.drinks
-      nextTurn()
-    }
-
-    onMounted(() => {
-      if (players.value.length === 0) {
-        alert("Aucun joueur n'est sélectionné.")
-        router.push('/')
-      } else {
-        players.value.forEach((player) => {
-          playerDrinks.value[player] = 0
-        })
-        currentPlayer.value = players.value[currentPlayerIndex.value]
-        loadQuestion()
-      }
-    })
-
-    return {
-      players,
-      currentPlayer,
-      currentQuestion,
-      currentRound,
-      totalRounds,
-      difficulty,
-      playerDrinks,
-      chooseOption,
-      drink,
-    }
-  },
+// Sauvegardé pour reprendre la partie après un rafraîchissement
+const session = gameSession('tu-preferes', {
+  round: 1,
+  playerIndex: 0,
+  questionIndex: -1, // -1 : aucune question tirée
+  usedIndices: [] as number[],
+  drinks: Object.fromEntries(players.map((player) => [player, 0])),
 })
+
+const currentPlayer = computed(() => players[session.value.playerIndex])
+const question = computed(() => questions[session.value.questionIndex])
+const turnKey = computed(() => `${session.value.round}-${session.value.playerIndex}`)
+
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
+const loadQuestion = () => {
+  if (session.value.usedIndices.length >= questions.length) {
+    session.value.usedIndices = [] // Réinitialiser si toutes les questions ont été posées
+  }
+
+  let randomIndex
+  do {
+    randomIndex = Math.floor(Math.random() * questions.length)
+  } while (session.value.usedIndices.includes(randomIndex))
+
+  session.value.usedIndices.push(randomIndex)
+  session.value.questionIndex = randomIndex
+}
+
+const nextTurn = () => {
+  const isLastPlayer = session.value.playerIndex >= players.length - 1
+
+  if (isLastPlayer && session.value.round >= rounds) {
+    finishGame(session.value.drinks)
+    return
+  }
+
+  if (isLastPlayer) {
+    session.value.playerIndex = 0
+    session.value.round++
+  } else {
+    session.value.playerIndex++
+  }
+  loadQuestion()
+}
+
+const drink = () => {
+  session.value.drinks[currentPlayer.value] += question.value.drinks
+  nextTurn()
+}
+
+// Question absente : nouvelle partie, ou liste raccourcie par une mise à jour de l'appli
+if (!question.value) loadQuestion()
 </script>
 
 <style scoped>
-.question {
-  font-size: 1.8rem;
-  font-weight: bold;
-  margin-bottom: 2rem;
-  color: #ffeb3b;
+.heading {
+  margin-bottom: 1rem;
+  font-size: 1.75rem;
+  font-weight: 800;
 }
 
-.buttons {
-  display: flex;
-  justify-content: space-around;
-  margin-bottom: 1.5rem;
+/* Une seule carte coupée en deux moitiés à toucher */
+.card {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  min-height: 17rem;
+  max-height: 34rem;
+  border-radius: 1.75rem;
+  overflow: hidden;
 }
 
-.choice-button {
-  background-color: #4caf50;
-  color: white;
-  padding: 0.75rem 1.5rem;
-  border-radius: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition:
-    background-color 0.3s ease,
-    transform 0.3s ease;
-  border: none;
+.option {
+  position: relative;
+  padding: 2.75rem 1.5rem;
+  color: var(--encre);
+  font-size: clamp(1.35rem, 6vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
-.choice-button:hover {
-  background-color: #66bb6a;
-  transform: scale(1.05);
+.option-a {
+  background: var(--citron);
 }
 
-.drink-button {
-  background-color: #f44336;
-  color: white;
-  padding: 0.75rem 2rem;
-  border-radius: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition:
-    background-color 0.3s ease,
-    transform 0.3s ease;
-  border: none;
+.option-b {
+  background: var(--mousse);
 }
 
-.drink-button:hover {
-  background-color: #e57373;
-  transform: scale(1.05);
+.option:active {
+  filter: brightness(0.9);
+}
+
+.option:focus-visible {
+  outline-color: var(--encre);
+  outline-offset: -6px;
+  border-radius: 1.75rem;
+}
+
+.or {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--encre);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  top: 0.9rem;
+  left: 1.25rem;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.corner small {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.corner-end {
+  inset: auto 1.25rem 0.9rem auto;
+  rotate: 180deg;
+}
+
+.deal-leave-active {
+  transition: transform 0.16s ease-in;
+}
+
+.deal-enter-active {
+  transition: transform 0.2s ease-out;
+}
+
+.deal-leave-to {
+  transform: translateX(-120%) rotate(-10deg);
+}
+
+.deal-enter-from {
+  transform: translateX(120%) rotate(6deg);
 }
 </style>

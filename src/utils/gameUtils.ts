@@ -1,20 +1,18 @@
 import { useRouter } from 'vue-router'
 
-export function useGameUtils() {
+/** Sorties d'une partie : toutes mènent au récap des gorgées. */
+export function useGameUtils(gameId: string) {
   const router = useRouter()
 
-  const quitGame = (playerDrinks?: Record<string, number>) => {
-    if (playerDrinks) {
-      router.push({
-        path: '/recap',
-        query: { playerDrinks: JSON.stringify(playerDrinks) },
-      })
-    } else {
-      router.push('/game-modes') // Redirige vers la page des modes de jeu si aucun paramètre
-    }
-  }
+  const recapRoute = (drinks: Record<string, number>) => ({
+    path: '/recap',
+    query: { game: gameId, playerDrinks: JSON.stringify(drinks) },
+  })
 
   return {
-    quitGame,
+    // push : un retour arrière reprend la partie quittée
+    quitGame: (drinks: Record<string, number>) => router.push(recapRoute(drinks)),
+    // replace : un retour arrière ne doit pas rouvrir une partie terminée
+    finishGame: (drinks: Record<string, number>) => router.replace(recapRoute(drinks)),
   }
 }

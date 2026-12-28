@@ -1,141 +1,191 @@
 <template>
-  <div class="outer-container">
-    <div class="container">
-      <div class="text-center mb-12">
-        <h1 class="title">Apéro Royale</h1>
-        <p class="slogan">Le jeu où tu bois... ou tu choisis !</p>
-      </div>
-
-      <div class="flex justify-center">
-        <button v-if="!showPlayerMenu" @click="showPlayerMenu = true" class="button">Jouer</button>
-      </div>
-
-      <div v-if="showPlayerMenu" class="player-menu">
-        <p class="text-lg font-medium mb-4 text-center">Qui participe au jeu ?</p>
-        <div class="flex items-center gap-2 mb-4">
-          <input
-            v-model="newPlayer"
-            @keyup.enter="addPlayer"
-            type="text"
-            placeholder="Nom du joueur"
-            class="input"
-          />
-          <button @click="addPlayer" class="add-button">+</button>
-        </div>
-
-        <ul class="list">
-          <li v-for="(player, index) in players" :key="index">{{ player }}</li>
-        </ul>
-      </div>
-      <div v-if="players.length > 0" class="flex justify-center mt-4">
-        <button @click="goToGameModes" class="validate-button">Valider</button>
-      </div>
+  <AppScreen>
+    <div class="hero">
+      <svg class="cup" viewBox="150 80 212 350" aria-hidden="true">
+        <path class="crown" d="M176 196 160 108l52 40 44-60 44 60 52-40-16 88Z" />
+        <path class="glass" d="M168 238h176l-24 174q-2 12-14 12H206q-12 0-14-12Z" />
+        <path class="drink" d="M179 318h154l-10 72H189Z" />
+        <rect class="glass" x="154" y="218" width="204" height="32" rx="16" />
+      </svg>
+      <h1 class="logo">Apéro Royale</h1>
     </div>
-  </div>
+
+    <form class="add" @submit.prevent="addPlayer">
+      <label for="player">Qui joue ce soir ?</label>
+      <div class="add-row">
+        <input
+          id="player"
+          v-model="newPlayer"
+          type="text"
+          placeholder="Prénom"
+          maxlength="16"
+          autocomplete="off"
+          autocapitalize="words"
+          enterkeyhint="done"
+        />
+        <button class="add-button">Ajouter</button>
+      </div>
+      <p class="error" role="alert">{{ error }}</p>
+    </form>
+
+    <TransitionGroup name="player" tag="ul" class="players">
+      <li v-for="player in gameStore.players" :key="player">
+        {{ player }}
+        <button :aria-label="`Retirer ${player}`" @click="gameStore.removePlayer(player)">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 2 8 8M10 2l-8 8" /></svg>
+        </button>
+      </li>
+    </TransitionGroup>
+
+    <template #footer>
+      <button
+        class="btn btn-primary"
+        :disabled="gameStore.players.length === 0"
+        @click="router.push('/game-modes')"
+      >
+        {{ gameStore.players.length === 0 ? 'Ajoute un joueur' : 'Choisir un jeu' }}
+      </button>
+    </template>
+  </AppScreen>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref } from 'vue'
+<script setup lang="ts">
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useGameStore } from '@/stores/useGameStore'
+import AppScreen from '@/components/AppScreen.vue'
 
-export default defineComponent({
-  name: 'AccueilAperoRoyale',
-  setup() {
-    const showPlayerMenu = ref(false)
-    const newPlayer = ref('')
-    const players = ref<string[]>([])
-    const router = useRouter()
-    const gameStore = useGameStore()
+const router = useRouter()
+const gameStore = useGameStore()
+const newPlayer = ref('')
+const error = ref('')
 
-    const addPlayer = () => {
-      if (newPlayer.value.trim()) {
-        players.value.push(newPlayer.value.trim())
-        newPlayer.value = ''
-      }
-    }
+const addPlayer = () => {
+  const name = newPlayer.value.trim()
+  if (!name) return
 
-    const goToGameModes = () => {
-      // Redirection vers le menu des modes de jeu
-      gameStore.setPlayers(players.value)
-      router.push('/game-modes')
-    }
-
-    return {
-      showPlayerMenu,
-      newPlayer,
-      players,
-      addPlayer,
-      goToGameModes,
-    }
-  },
-})
+  if (gameStore.addPlayer(name)) {
+    newPlayer.value = ''
+    error.value = ''
+  } else {
+    error.value = `${name} est déjà dans la partie. Ajoute une initiale ?`
+  }
+}
 </script>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
-
-.slogan {
-  font-size: 1.5rem;
-  font-style: italic;
-  color: #f8bbd0;
-  text-align: center;
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 0 1.75rem;
 }
 
-.player-menu {
-  max-width: 600px;
-  width: 100%;
-  background: rgba(255, 255, 255, 0.1);
-  padding: 1.5rem;
-  border-radius: 1rem;
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
-  margin-top: 2rem;
+.cup {
+  height: 7.5rem;
 }
 
-.input {
+.crown {
+  fill: var(--citron);
+  stroke: var(--citron);
+  stroke-width: 12;
+  stroke-linejoin: round;
+}
+
+.glass {
+  fill: var(--mousse);
+}
+
+.drink {
+  fill: #ffa552;
+}
+
+.logo {
+  font-family: var(--titre);
+  font-size: clamp(2.6rem, 13vw, 3.4rem);
+  font-weight: 400;
+  color: var(--citron);
+}
+
+.add label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.add-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.add input {
   flex: 1;
-  padding: 0.5rem;
-  border-radius: 1rem;
-  border: 1px solid #ccc;
-  font-size: 0.9rem;
-  color: #333;
-  max-width: 70%;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: 0 1.1rem;
+  border: none;
+  border-radius: 1.1rem;
+  background: var(--mousse);
+  color: var(--encre);
+}
+
+.add input::placeholder {
+  color: #7b6690;
 }
 
 .add-button {
-  background-color: #fbc02d;
-  border-radius: 50%;
+  padding: 0 1.1rem;
+  border-radius: 1.1rem;
+  background: var(--voile);
+  font-weight: 700;
 }
 
-.validate-button {
-  background-color: #4caf50;
-  color: white;
-
-  margin-top: 15px;
-  bottom: 2rem;
-  left: 50%;
+.error {
+  min-height: 1.5rem;
+  margin: 0.4rem 0;
+  color: var(--citron);
 }
 
-.validate-button:hover {
-  background-color: #66bb6a;
-  transform: scale(1.05);
+.players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
 }
 
-.flex.items-center {
+.players li {
   display: flex;
   align-items: center;
-  gap: 0.5rem; /* Espacement réduit entre l'input et le bouton */
+  padding-left: 1.1rem;
+  border-radius: 1rem;
+  background: var(--mousse);
+  color: var(--encre);
+  font-weight: 700;
 }
 
-@media (max-width: 768px) {
-  .input {
-    max-width: 60%; /* Réduire encore la largeur sur les petits écrans */
-    font-size: 0.8rem; /* Réduire la taille de la police */
-  }
+.players button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: none;
+}
 
-  .add-button {
-    padding: 0.4rem 0.8rem; /* Réduire la taille du bouton */
-    font-size: 0.9rem; /* Réduire la taille de la police du bouton */
-  }
+.players svg {
+  width: 0.75rem;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.player-enter-active {
+  transition: transform 0.2s ease-out;
+}
+
+.player-enter-from {
+  transform: scale(0.6);
 }
 </style>

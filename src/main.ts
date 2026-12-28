@@ -1,3 +1,5 @@
+import '@fontsource/pacifico/latin-400.css'
+import '@fontsource-variable/bricolage-grotesque/wght.css'
 import './assets/main.css'
 
 import { createApp } from 'vue'

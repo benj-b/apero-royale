@@ -2,337 +2,501 @@
   {
     "choix1": "ne plus jamais boire de café",
     "choix2": "ne plus jamais manger de chocolat",
-    "difficulty": "soft",
-    "drinks": 4
+    "drinks": 3
   },
   {
     "choix1": "perdre ton téléphone pendant une semaine",
     "choix2": "perdre ton portefeuille pendant une journée",
-    "difficulty": "soft",
-    "drinks": 3
+    "drinks": 2
   },
   {
     "choix1": "vivre sans musique",
-    "choix2": "vivre sans films",
-    "difficulty": "soft",
-    "drinks": 5
+    "choix2": "vivre sans films ni séries",
+    "drinks": 3
   },
   {
     "choix1": "avoir internet mais pas de smartphone",
-    "choix2": "avoir un smartphone sans internet",
-    "difficulty": "soft",
-    "drinks": 4
+    "choix2": "avoir un smartphone mais pas d’internet",
+    "drinks": 2
   },
   {
-    "choix1": "être célèbre mais fauché",
-    "choix2": "être riche mais inconnu",
-    "difficulty": "soft",
-    "drinks": 6
+    "choix1": "être célèbre mais sans un sou",
+    "choix2": "être riche mais totalement anonyme",
+    "drinks": 3
   },
   {
-    "choix1": "vivre en ville toute ta vie",
-    "choix2": "vivre isolé à la campagne",
-    "difficulty": "soft",
-    "drinks": 4
+    "choix1": "vivre en plein centre-ville toute ta vie",
+    "choix2": "vivre au fond de la campagne toute ta vie",
+    "drinks": 2
   },
   {
     "choix1": "ne manger que du sucré",
     "choix2": "ne manger que du salé",
-    "difficulty": "soft",
-    "drinks": 3
+    "drinks": 2
   },
   {
     "choix1": "avoir un chat qui parle",
     "choix2": "avoir un chien qui cuisine",
-    "difficulty": "soft",
-    "drinks": 5
+    "drinks": 2
   },
   {
-    "choix1": "ne porter qu’un seul vêtement toute ta vie",
-    "choix2": "changer de style chaque jour au hasard",
-    "difficulty": "soft",
-    "drinks": 6
-  },
-  {
-    "choix1": "te réveiller toujours en retard",
-    "choix2": "te coucher trop tôt chaque soir",
-    "difficulty": "soft",
+    "choix1": "porter la même tenue toute ta vie",
+    "choix2": "porter chaque jour une tenue tirée au sort",
     "drinks": 3
   },
   {
-    "choix1": "avoir toujours faim",
-    "choix2": "avoir toujours sommeil",
-    "difficulty": "soft",
-    "drinks": 4
+    "choix1": "arriver toujours vingt minutes en retard",
+    "choix2": "arriver toujours une heure en avance",
+    "drinks": 2
+  },
+  {
+    "choix1": "avoir toujours un peu faim",
+    "choix2": "avoir toujours un peu sommeil",
+    "drinks": 3
   },
   {
     "choix1": "ne plus jamais pouvoir rire",
     "choix2": "ne plus jamais pouvoir pleurer",
-    "difficulty": "soft",
-    "drinks": 6
+    "drinks": 4
   },
   {
-    "choix1": "avoir un boulot que tu adores mais mal payé",
-    "choix2": "un boulot que tu détestes mais très bien payé",
-    "difficulty": "soft",
-    "drinks": 5
-  },
-  {
-    "choix1": "vivre sans tes réseaux sociaux préférés",
-    "choix2": "vivre sans ta série préférée",
-    "difficulty": "soft",
+    "choix1": "faire un boulot que tu adores mais mal payé",
+    "choix2": "faire un boulot que tu détestes mais très bien payé",
     "drinks": 3
+  },
+  {
+    "choix1": "quitter tous les réseaux sociaux",
+    "choix2": "ne jamais connaître la fin de ta série préférée",
+    "drinks": 2
   },
   {
     "choix1": "perdre tous tes contacts",
     "choix2": "perdre toutes tes photos",
-    "difficulty": "soft",
-    "drinks": 6
+    "drinks": 4
   },
   {
-    "choix1": "faire toujours les mêmes rêves",
+    "choix1": "refaire le même rêve chaque nuit",
     "choix2": "ne plus jamais rêver",
-    "difficulty": "soft",
-    "drinks": 5
+    "drinks": 3
   },
   {
-    "choix1": "avoir des amis loin mais sincères",
-    "choix2": "des amis proches mais un peu faux",
-    "difficulty": "soft",
-    "drinks": 6
+    "choix1": "avoir des amis sincères mais très loin",
+    "choix2": "avoir des amis tout près mais un peu faux",
+    "drinks": 4
   },
   {
-    "choix1": "être toujours sur écoute",
-    "choix2": "être toujours filmé",
-    "difficulty": "soft",
-    "drinks": 7
+    "choix1": "vivre sur écoute en permanence",
+    "choix2": "vivre sous l’œil d’une caméra en permanence",
+    "drinks": 4
   },
   {
     "choix1": "ne plus jamais avoir de vacances",
     "choix2": "ne plus jamais avoir de week-end",
-    "difficulty": "soft",
-    "drinks": 6
-  },
-  {
-    "choix1": "manger un seul plat toute ta vie",
-    "choix2": "ne plus jamais pouvoir manger ton plat préféré",
-    "difficulty": "soft",
-    "drinks": 5
-  },
-  {
-    "choix1": "avoir toujours un fond sonore gênant",
-    "choix2": "porter des vêtements qui grattent",
-    "difficulty": "soft",
-    "drinks": 5
-  },
-  {
-    "choix1": "ne plus jamais pouvoir t’asseoir",
-    "choix2": "ne plus jamais pouvoir te coucher",
-    "difficulty": "soft",
-    "drinks": 7
-  },
-  {
-    "choix1": "être super bon(ne) en maths mais nul(le) en langue",
-    "choix2": "l’inverse",
-    "difficulty": "soft",
     "drinks": 4
   },
   {
-    "choix1": "avoir 3 bras",
-    "choix2": "avoir 3 jambes",
-    "difficulty": "soft",
-    "drinks": 4
-  },
-  {
-    "choix1": "devoir parler en rimes",
-    "choix2": "devoir chanter chaque phrase",
-    "difficulty": "soft",
-    "drinks": 5
-  },
-  {
-    "choix1": "avoir un super pouvoir mais être moche",
-    "choix2": "être beau/belle mais sans super pouvoir",
-    "difficulty": "soft",
-    "drinks": 6
-  },
-  {
-    "choix1": "ne plus jamais pouvoir utiliser de smartphone",
-    "choix2": "ne plus jamais pouvoir utiliser d’ordinateur",
-    "difficulty": "soft",
-    "drinks": 5
-  },
-  {
-    "choix1": "avoir un animal de compagnie qui parle",
-    "choix2": "avoir un animal de compagnie qui danse",
-    "difficulty": "soft",
-    "drinks": 4
-  },
-  {
-    "choix1": "avoir un super pouvoir mais ne pas pouvoir l’utiliser",
-    "choix2": "avoir un super pouvoir mais ne pas pouvoir en parler",
-    "difficulty": "soft",
-    "drinks": 6
-  },
-  {
-    "choix1": "ne plus jamais pouvoir utiliser de réseaux sociaux",
-    "choix2": "ne plus jamais pouvoir regarder la télé",
-    "difficulty": "soft",
-    "drinks": 5
-  },
-  {
-    "choix1": "avoir un nez qui coule en permanence",
-    "choix2": "avoir des larmes qui coulent en permanence",
-    "difficulty": "soft",
-    "drinks": 4
-  },
-  {
-    "choix1": "ne plus jamais pouvoir marcher",
-    "choix2": "ne plus jamais pouvoir courir",
-    "difficulty": "soft",
-    "drinks": 5
-  },
-  {
-    "choix1": "vivre sans miroir",
-    "choix2": "vivre sans photos de toi",
-    "difficulty": "soft",
-    "drinks": 4
-  },
-  {
-    "choix1": "toujours devoir dire la vérité",
-    "choix2": "ne plus jamais pouvoir parler",
-    "difficulty": "soft",
-    "drinks": 7
-  },
-  {
-    "choix1": "avoir une coupe de cheveux ratée pendant un an",
-    "choix2": "ne plus jamais te coiffer",
-    "difficulty": "soft",
-    "drinks": 4
-  },
-  {
-    "choix1": "ne plus avoir de goût",
-    "choix2": "ne plus avoir d’odorat",
-    "difficulty": "soft",
+    "choix1": "manger ton plat préféré à tous les repas",
+    "choix2": "ne plus jamais manger ton plat préféré",
     "drinks": 3
   },
   {
-    "choix1": "porter un pyjama au travail tous les jours",
-    "choix2": "porter un costume/cravate pour dormir",
-    "difficulty": "soft",
-    "drinks": 5
+    "choix1": "entendre une musique d’ascenseur en permanence",
+    "choix2": "porter un pull qui gratte en permanence",
+    "drinks": 3
+  },
+  {
+    "choix1": "ne plus jamais pouvoir t’asseoir",
+    "choix2": "ne plus jamais pouvoir t’allonger",
+    "drinks": 4
+  },
+  {
+    "choix1": "être un génie des maths qui ne sait pas écrire",
+    "choix2": "être un génie des mots qui ne sait pas compter",
+    "drinks": 2
+  },
+  {
+    "choix1": "avoir trois bras",
+    "choix2": "avoir trois jambes",
+    "drinks": 2
+  },
+  {
+    "choix1": "parler uniquement en rimes",
+    "choix2": "chanter toutes tes phrases",
+    "drinks": 3
+  },
+  {
+    "choix1": "savoir voler mais seulement à un mètre du sol",
+    "choix2": "devenir invisible mais seulement quand personne ne regarde",
+    "drinks": 3
+  },
+  {
+    "choix1": "vivre sans smartphone",
+    "choix2": "vivre sans ordinateur",
+    "drinks": 2
+  },
+  {
+    "choix1": "avoir un super pouvoir sans pouvoir l’utiliser",
+    "choix2": "avoir un super pouvoir sans pouvoir en parler",
+    "drinks": 3
+  },
+  {
+    "choix1": "avoir le nez qui coule en permanence",
+    "choix2": "avoir les yeux qui pleurent en permanence",
+    "drinks": 3
+  },
+  {
+    "choix1": "ne plus jamais croiser un miroir",
+    "choix2": "ne plus jamais voir une photo de toi",
+    "drinks": 2
+  },
+  {
+    "choix1": "devoir toujours dire la vérité",
+    "choix2": "ne plus jamais pouvoir parler",
+    "drinks": 4
+  },
+  {
+    "choix1": "garder une coupe de cheveux ratée pendant un an",
+    "choix2": "avoir le crâne rasé pendant un an",
+    "drinks": 3
+  },
+  {
+    "choix1": "perdre le goût",
+    "choix2": "perdre l’odorat",
+    "drinks": 3
+  },
+  {
+    "choix1": "aller au travail en pyjama tous les jours",
+    "choix2": "dormir en costume tous les soirs",
+    "drinks": 2
   },
   {
     "choix1": "avoir un coloc très bruyant",
-    "choix2": "un coloc très silencieux mais un peu flippant",
-    "difficulty": "soft",
-    "drinks": 6
+    "choix2": "avoir un coloc très silencieux et un peu flippant",
+    "drinks": 3
   },
   {
-    "choix1": "devoir marcher à reculons une fois par jour",
-    "choix2": "devoir sauter 3 fois avant chaque repas",
-    "difficulty": "soft",
-    "drinks": 4
+    "choix1": "marcher à reculons une heure par jour",
+    "choix2": "sauter à cloche-pied avant chaque repas",
+    "drinks": 2
   },
   {
     "choix1": "parler comme un robot",
     "choix2": "marcher comme un zombie",
-    "difficulty": "soft",
+    "drinks": 2
+  },
+  {
+    "choix1": "ne plus jamais voir un coucher de soleil",
+    "choix2": "ne plus jamais voir la mer",
     "drinks": 3
   },
   {
-    "choix1": "ne plus jamais voir de coucher de soleil",
-    "choix2": "ne plus jamais voir de neige",
-    "difficulty": "soft",
-    "drinks": 5
-  },
-  {
-    "choix1": "vivre dans une tiny house",
+    "choix1": "vivre dans une cabane tout confort",
     "choix2": "vivre dans un château sans chauffage",
-    "difficulty": "soft",
-    "drinks": 6
+    "drinks": 2
   },
   {
-    "choix1": "avoir des chaussures trop grandes",
-    "choix2": "des chaussettes toujours mouillées",
-    "difficulty": "soft",
-    "drinks": 6
+    "choix1": "porter des chaussures deux tailles trop grandes",
+    "choix2": "porter des chaussettes toujours mouillées",
+    "drinks": 3
   },
   {
-    "choix1": "avoir des lunettes 3D en permanence",
-    "choix2": "voir le monde en noir et blanc",
-    "difficulty": "soft",
-    "drinks": 5
+    "choix1": "voir le monde en noir et blanc",
+    "choix2": "voir le monde à l’envers une heure par jour",
+    "drinks": 3
   },
   {
-    "choix1": "avoir ton alarme qui sonne à chaque silence",
-    "choix2": "avoir une pub YouTube avant chaque conversation",
-    "difficulty": "soft",
-    "drinks": 6
+    "choix1": "avoir une alarme qui sonne à chaque silence",
+    "choix2": "avoir une pub avant chaque conversation",
+    "drinks": 3
   },
   {
-    "choix1": "avoir une chanson qui te suit en permanence",
-    "choix2": "être suivi par un ventilateur",
-    "difficulty": "soft",
-    "drinks": 4
+    "choix1": "avoir un orchestre qui te suit partout",
+    "choix2": "avoir un ventilateur braqué sur toi partout",
+    "drinks": 2
   },
   {
-    "choix1": "parler avec un accent étrange",
-    "choix2": "chanter sans le vouloir quand tu es stressé",
-    "difficulty": "soft",
-    "drinks": 4
+    "choix1": "prendre un accent différent chaque jour",
+    "choix2": "te mettre à chanter dès que tu stresses",
+    "drinks": 2
   },
   {
-    "choix1": "devoir traduire toutes tes pensées en anglais",
-    "choix2": "penser uniquement en emojis",
-    "difficulty": "soft",
-    "drinks": 6
+    "choix1": "penser à voix haute toute la journée",
+    "choix2": "ne penser qu’en emojis",
+    "drinks": 3
   },
   {
-    "choix1": "perdre tes clés une fois par semaine",
+    "choix1": "perdre tes clés chaque semaine",
     "choix2": "oublier ton mot de passe chaque jour",
-    "difficulty": "soft",
-    "drinks": 5
+    "drinks": 2
   },
   {
     "choix1": "avoir toujours froid aux mains",
     "choix2": "avoir toujours chaud aux pieds",
-    "difficulty": "soft",
-    "drinks": 3
+    "drinks": 2
   },
   {
-    "choix1": "être allergique au chocolat",
-    "choix2": "être allergique aux pizzas",
-    "difficulty": "soft",
-    "drinks": 4
+    "choix1": "ne plus jamais manger de fromage",
+    "choix2": "ne plus jamais manger de pizza",
+    "drinks": 3
   },
   {
     "choix1": "rire chaque fois que quelqu’un pleure",
     "choix2": "pleurer chaque fois que quelqu’un rit",
-    "difficulty": "soft",
-    "drinks": 6
+    "drinks": 3
   },
   {
     "choix1": "avoir le hoquet toute une journée",
-    "choix2": "éternuer toutes les 3 minutes",
-    "difficulty": "soft",
-    "drinks": 5
+    "choix2": "éternuer toutes les trois minutes pendant une journée",
+    "drinks": 2
   },
   {
-    "choix1": "ne plus jamais pouvoir utiliser de GPS",
-    "choix2": "devoir demander ton chemin à chaque coin de rue",
-    "difficulty": "soft",
-    "drinks": 6
+    "choix1": "te perdre à chaque trajet",
+    "choix2": "rater ton bus à chaque trajet",
+    "drinks": 2
   },
   {
     "choix1": "avoir un rire de chèvre",
-    "choix2": "marcher comme un pingouin",
-    "difficulty": "soft",
+    "choix2": "avoir une démarche de pingouin",
+    "drinks": 2
+  },
+  {
+    "choix1": "tout faire au ralenti",
+    "choix2": "te déplacer uniquement en moonwalk",
+    "drinks": 2
+  },
+  {
+    "choix1": "remonter le temps sans pouvoir revenir",
+    "choix2": "voir le futur sans pouvoir le changer",
+    "drinks": 3
+  },
+  {
+    "choix1": "rencontrer tes ancêtres",
+    "choix2": "rencontrer tes arrière-petits-enfants",
+    "drinks": 2
+  },
+  {
+    "choix1": "combattre un canard de la taille d’un cheval",
+    "choix2": "combattre cent chevaux de la taille d’un canard",
+    "drinks": 2
+  },
+  {
+    "choix1": "ne plus jamais faire la vaisselle",
+    "choix2": "ne plus jamais faire la lessive",
+    "drinks": 2
+  },
+  {
+    "choix1": "avoir des spaghettis à la place des cheveux",
+    "choix2": "transpirer de la mayonnaise",
     "drinks": 4
   },
   {
-    "choix1": "devoir tout faire en slow motion",
-    "choix2": "faire tous tes déplacements en moonwalk",
-    "difficulty": "soft",
-    "drinks": 5
+    "choix1": "lire dans les pensées de tout le monde sans pouvoir arrêter",
+    "choix2": "que tout le monde lise dans tes pensées",
+    "drinks": 4
+  },
+  {
+    "choix1": "passer une nuit dans une maison hantée",
+    "choix2": "passer une nuit en pleine forêt sans lampe",
+    "drinks": 3
+  },
+  {
+    "choix1": "connaître la date de ta mort",
+    "choix2": "connaître la cause de ta mort",
+    "drinks": 4
+  },
+  {
+    "choix1": "parler toutes les langues du monde",
+    "choix2": "parler à tous les animaux",
+    "drinks": 2
+  },
+  {
+    "choix1": "être la personne la plus drôle de la pièce",
+    "choix2": "être la personne la plus intelligente de la pièce",
+    "drinks": 2
+  },
+  {
+    "choix1": "ne plus jamais prendre l’avion",
+    "choix2": "ne plus jamais prendre le train",
+    "drinks": 2
+  },
+  {
+    "choix1": "vivre sans pâtes",
+    "choix2": "vivre sans pain",
+    "drinks": 3
+  },
+  {
+    "choix1": "faire un discours devant mille personnes",
+    "choix2": "chanter devant dix personnes",
+    "drinks": 3
+  },
+  {
+    "choix1": "gagner 10 000 euros tout de suite",
+    "choix2": "gagner 100 euros par mois à vie",
+    "drinks": 2
+  },
+  {
+    "choix1": "revivre tes années collège",
+    "choix2": "passer directement à la retraite",
+    "drinks": 3
+  },
+  {
+    "choix1": "avoir une voix de dessin animé",
+    "choix2": "avoir une voix de bande-annonce de film",
+    "drinks": 2
+  },
+  {
+    "choix1": "manger une cuillère de piment",
+    "choix2": "manger une cuillère de moutarde",
+    "drinks": 3
+  },
+  {
+    "choix1": "être le héros d’un film d’horreur",
+    "choix2": "être le méchant d’un dessin animé",
+    "drinks": 2
+  },
+  {
+    "choix1": "partir un an en voyage sans téléphone",
+    "choix2": "rester un an chez toi avec tout ce que tu veux",
+    "drinks": 3
+  },
+  {
+    "choix1": "avoir toujours une chanson nulle en tête",
+    "choix2": "ne plus jamais te souvenir d’aucune chanson",
+    "drinks": 2
+  },
+  {
+    "choix1": "recevoir tes amis à l’improviste chaque soir",
+    "choix2": "ne plus jamais pouvoir recevoir personne",
+    "drinks": 3
+  },
+  {
+    "choix1": "dire tout ce que tu penses à ton patron",
+    "choix2": "dire tout ce que tu penses à ta belle-famille",
+    "drinks": 3
+  },
+  {
+    "choix1": "avoir des mains à la place des pieds",
+    "choix2": "avoir des pieds à la place des mains",
+    "drinks": 3
+  },
+  {
+    "choix1": "applaudir à la fin de chaque conversation",
+    "choix2": "faire la révérence à chaque bonjour",
+    "drinks": 2
+  },
+  {
+    "choix1": "ne plus jamais utiliser de fourchette",
+    "choix2": "ne plus jamais utiliser de cuillère",
+    "drinks": 2
+  },
+  {
+    "choix1": "que ton historique de recherche soit public",
+    "choix2": "que tes messages vocaux soient publics",
+    "drinks": 4
+  },
+  {
+    "choix1": "passer une heure en ascenseur bloqué avec ton ex",
+    "choix2": "passer une heure en ascenseur bloqué avec ton patron",
+    "drinks": 3
+  },
+  {
+    "choix1": "avoir une journée de 30 heures",
+    "choix2": "n’avoir besoin que de 3 heures de sommeil",
+    "drinks": 2
+  },
+  {
+    "choix1": "vivre dans l’univers de ton film préféré",
+    "choix2": "inviter ton personnage préféré dans ta vie",
+    "drinks": 2
+  },
+  {
+    "choix1": "dormir dans un lit plein de miettes",
+    "choix2": "dormir avec un moustique dans la chambre",
+    "drinks": 3
+  },
+  {
+    "choix1": "avoir une tache sur chaque vêtement",
+    "choix2": "avoir un trou dans chaque chaussette",
+    "drinks": 2
+  },
+  {
+    "choix1": "commander à la place de tout le monde au resto",
+    "choix2": "laisser quelqu’un commander pour toi à vie",
+    "drinks": 2
+  },
+  {
+    "choix1": "faire rire tout le monde à un enterrement",
+    "choix2": "faire pleurer tout le monde à un mariage",
+    "drinks": 3
+  },
+  {
+    "choix1": "être en été toute l’année",
+    "choix2": "être en hiver toute l’année",
+    "drinks": 2
+  },
+  {
+    "choix1": "avoir une batterie toujours à 5 %",
+    "choix2": "avoir un forfait toujours épuisé",
+    "drinks": 2
+  },
+  {
+    "choix1": "te souvenir de tout dans les moindres détails",
+    "choix2": "oublier chaque mauvais souvenir",
+    "drinks": 3
+  },
+  {
+    "choix1": "porter un déguisement de banane au travail",
+    "choix2": "porter un costume trois-pièces à la plage",
+    "drinks": 2
+  },
+  {
+    "choix1": "ne parler qu’en questions pendant une journée",
+    "choix2": "ne parler qu’en chuchotant pendant une journée",
+    "drinks": 2
+  },
+  {
+    "choix1": "qu’on rejoue ta vie au cinéma avec un mauvais acteur",
+    "choix2": "qu’on raconte ta vie dans un livre bourré d’erreurs",
+    "drinks": 2
+  },
+  {
+    "choix1": "ne plus jamais manger chaud",
+    "choix2": "ne plus jamais boire frais",
+    "drinks": 3
+  },
+  {
+    "choix1": "gagner toutes les disputes",
+    "choix2": "n’avoir plus jamais aucune dispute",
+    "drinks": 2
+  },
+  {
+    "choix1": "être la star d’une vidéo gênante",
+    "choix2": "être la personne détestée qui a filmé la scène",
+    "drinks": 3
+  },
+  {
+    "choix1": "devoir danser dès qu’il y a de la musique",
+    "choix2": "ne plus jamais pouvoir danser",
+    "drinks": 2
+  },
+  {
+    "choix1": "renoncer aux frites",
+    "choix2": "renoncer aux desserts",
+    "drinks": 3
+  },
+  {
+    "choix1": "passer la soirée sans parler",
+    "choix2": "passer la soirée sans t’asseoir",
+    "drinks": 2
+  },
+  {
+    "choix1": "annoncer chaque bêtise que tu fais au micro",
+    "choix2": "avoir un arbitre qui siffle tes erreurs",
+    "drinks": 2
+  },
+  {
+    "choix1": "avoir un sosie célèbre",
+    "choix2": "avoir un sosie recherché par la police",
+    "drinks": 2
   }
 ]

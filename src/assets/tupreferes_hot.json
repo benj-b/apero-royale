@@ -1,314 +1,502 @@
 [
   {
     "choix1": "faire un strip-tease devant des inconnus",
-    "choix2": "avoir un rapport dans un lieu public",
-    "difficulty": "hot",
-    "drinks": 8
+    "choix2": "faire un strip-tease devant tes amis",
+    "drinks": 4
   },
   {
-    "choix1": "envoyer un nude à ton prof",
-    "choix2": "partager un lit avec ton ex",
-    "difficulty": "hot",
-    "drinks": 7
+    "choix1": "finir la soirée avec ton ex",
+    "choix2": "finir la soirée avec l’ex d’un ami",
+    "drinks": 5
   },
   {
     "choix1": "te faire attacher",
-    "choix2": "te faire surprendre en plein ébat",
-    "difficulty": "hot",
-    "drinks": 6
+    "choix2": "attacher l’autre",
+    "drinks": 3
   },
   {
-    "choix1": "jouer à action ou vérité version X",
-    "choix2": "parler sale pendant l’amour",
-    "difficulty": "hot",
+    "choix1": "jouer à action ou vérité version coquine",
+    "choix2": "jouer au strip-poker",
+    "drinks": 3
+  },
+  {
+    "choix1": "regarder un film X avec tes potes",
+    "choix2": "regarder un film X avec ton patron",
     "drinks": 5
-  },
-  {
-    "choix1": "mater un film X avec tes potes",
-    "choix2": "te filmer pendant l'acte",
-    "difficulty": "hot",
-    "drinks": 7
   },
   {
     "choix1": "tester un plan à trois",
-    "choix2": "utiliser un sextoy en couple",
-    "difficulty": "hot",
+    "choix2": "ne plus jamais tester de nouveauté au lit",
+    "drinks": 4
+  },
+  {
+    "choix1": "avouer un fantasme embarrassant ici et maintenant",
+    "choix2": "embrasser la personne à ta gauche si elle est d’accord",
+    "drinks": 4
+  },
+  {
+    "choix1": "raconter ta pire nuit d’amour",
+    "choix2": "raconter ta nuit la plus folle",
+    "drinks": 3
+  },
+  {
+    "choix1": "décrire ta vie sexuelle à tes parents",
+    "choix2": "entendre tes parents raconter leur vie sexuelle",
     "drinks": 6
   },
   {
-    "choix1": "avouer un fantasme embarrassant",
-    "choix2": "avoir une relation avec un collègue",
-    "difficulty": "hot",
-    "drinks": 8
-  },
-  {
-    "choix1": "explorer un fétichisme étrange",
-    "choix2": "être vu nu par tous tes amis",
-    "difficulty": "hot",
-    "drinks": 9
-  },
-  {
-    "choix1": "faire une sextape qui fuite",
-    "choix2": "dire à tes parents tes pratiques sexuelles",
-    "difficulty": "hot",
-    "drinks": 10
-  },
-  {
-    "choix1": "avoir un rendez-vous avec ton ex",
+    "choix1": "avoir un rencard avec ton ex",
     "choix2": "entendre tes voisins faire l’amour tous les soirs",
-    "difficulty": "hot",
-    "drinks": 7
+    "drinks": 3
   },
   {
-    "choix1": "t’inscrire sur une appli de rencontre coquine",
-    "choix2": "avoir ton historique X affiché en public",
-    "difficulty": "hot",
-    "drinks": 9
-  },
-  {
-    "choix1": "recevoir un nude non désiré",
-    "choix2": "envoyer un nude à un parent",
-    "difficulty": "hot",
-    "drinks": 10
+    "choix1": "avoir ton profil de rencontre affiché en grand dans la rue",
+    "choix2": "avoir tes messages de drague lus à la radio",
+    "drinks": 5
   },
   {
     "choix1": "avoir un partenaire très bruyant",
-    "choix2": "avoir un partenaire complètement silencieux",
-    "difficulty": "hot",
+    "choix2": "avoir un partenaire totalement silencieux",
+    "drinks": 3
+  },
+  {
+    "choix1": "faire l’amour en plein jour avec les rideaux ouverts",
+    "choix2": "faire l’amour dans le noir complet à vie",
+    "drinks": 4
+  },
+  {
+    "choix1": "ne faire l’amour qu’avec un déguisement",
+    "choix2": "ne faire l’amour que sur de la musique d’ascenseur",
+    "drinks": 3
+  },
+  {
+    "choix1": "ne plus jamais embrasser",
+    "choix2": "ne plus jamais avoir d’orgasme",
     "drinks": 6
   },
   {
-    "choix1": "faire l’amour en plein jour dehors",
-    "choix2": "faire l’amour en pleine nuit dans un lieu inconnu",
-    "difficulty": "hot",
-    "drinks": 7
+    "choix1": "croiser ton ex pendant un rencard",
+    "choix2": "croiser ton rencard pendant une soirée avec ton ex",
+    "drinks": 4
   },
   {
-    "choix1": "faire l’amour uniquement déguisé",
-    "choix2": "faire l’amour en écoutant de la musique d’ascenseur",
-    "difficulty": "hot",
+    "choix1": "lire tes sextos à voix haute",
+    "choix2": "laisser quelqu’un écrire un sexto à ta place",
     "drinks": 5
   },
   {
-    "choix1": "ne plus jamais pouvoir embrasser",
-    "choix2": "ne plus jamais avoir d’orgasme",
-    "difficulty": "hot",
-    "drinks": 9
+    "choix1": "avoir un orgasme à chaque éternuement",
+    "choix2": "éternuer à chaque orgasme",
+    "drinks": 4
   },
   {
-    "choix1": "embrasser ton ex devant ton/ta partenaire",
-    "choix2": "regarder ton/ta partenaire embrasser son ex",
-    "difficulty": "hot",
-    "drinks": 8
+    "choix1": "avoir une conversation cochonne dans un train bondé",
+    "choix2": "avoir une conversation cochonne avec ta mère à côté",
+    "drinks": 5
   },
   {
-    "choix1": "lire tous tes sextos à voix haute",
-    "choix2": "lire ceux de ton/ta partenaire à voix haute",
-    "difficulty": "hot",
-    "drinks": 6
+    "choix1": "te faire surprendre en pleine action par ton coloc",
+    "choix2": "surprendre ton coloc en pleine action",
+    "drinks": 4
   },
   {
-    "choix1": "avoir un orgasme chaque fois que tu éternues",
-    "choix2": "éternuer chaque fois que tu as un orgasme",
-    "difficulty": "hot",
-    "drinks": 8
-  },
-  {
-    "choix1": "avoir une conversation cochonne en public",
-    "choix2": "faire l’amour dans une pièce avec des gens qui dorment",
-    "difficulty": "hot",
-    "drinks": 7
-  },
-  {
-    "choix1": "te faire surprendre par un collègue",
-    "choix2": "surprendre un collègue dans une situation intime",
-    "difficulty": "hot",
-    "drinks": 6
-  },
-  {
-    "choix1": "faire une performance coquine sur scène",
-    "choix2": "la commenter en direct à la radio",
-    "difficulty": "hot",
-    "drinks": 8
-  },
-  {
-    "choix1": "avoir ton historique X projeté en soirée",
-    "choix2": "projeter celui de ton/ta partenaire sans le prévenir",
-    "difficulty": "hot",
-    "drinks": 9
+    "choix1": "faire une danse sexy sur scène",
+    "choix2": "commenter celle d’un ami en direct au micro",
+    "drinks": 4
   },
   {
     "choix1": "avoir un sextoy qui parle",
-    "choix2": "un sextoy qui envoie des messages à ta place",
-    "difficulty": "hot",
-    "drinks": 7
+    "choix2": "avoir un sextoy qui joue de la trompette",
+    "drinks": 3
   },
   {
-    "choix1": "crier le mauvais prénom pendant l'acte",
-    "choix2": "entendre ton/ta partenaire crier un autre prénom",
-    "difficulty": "hot",
-    "drinks": 9
+    "choix1": "crier le mauvais prénom",
+    "choix2": "entendre crier un autre prénom que le tien",
+    "drinks": 5
   },
   {
     "choix1": "avoir un orgasme en plein repas de famille",
-    "choix2": "faire un rêve érotique bruyant dans une réunion",
-    "difficulty": "hot",
-    "drinks": 8
-  },
-  {
-    "choix1": "avoir un partenaire qui ne sait pas embrasser",
-    "choix2": "un partenaire qui ne sait pas faire l’amour",
-    "difficulty": "hot",
-    "drinks": 7
-  },
-  {
-    "choix1": "avoir une panne sexuelle en public",
-    "choix2": "rire pendant l’acte sans pouvoir t’arrêter",
-    "difficulty": "hot",
-    "drinks": 8
-  },
-  {
-    "choix1": "faire l’amour chez tes grands-parents",
-    "choix2": "les entendre faire l’amour",
-    "difficulty": "hot",
-    "drinks": 10
-  },
-  {
-    "choix1": "faire l’amour sur un bureau de travail",
-    "choix2": "dans les toilettes d’un avion",
-    "difficulty": "hot",
-    "drinks": 7
-  },
-  {
-    "choix1": "partager ta sex-list avec des amis",
-    "choix2": "voir celle de tes parents",
-    "difficulty": "hot",
-    "drinks": 9
-  },
-  {
-    "choix1": "jouer à un jeu de rôle sexuel avec déguisement",
-    "choix2": "imiter une scène de film X culte",
-    "difficulty": "hot",
-    "drinks": 6
-  },
-  {
-    "choix1": "faire l’amour en regardant un miroir",
-    "choix2": "filmer sans jamais pouvoir revoir la vidéo",
-    "difficulty": "hot",
-    "drinks": 7
-  },
-  {
-    "choix1": "tomber amoureux(se) de ton sex friend",
-    "choix2": "que ton sex friend tombe amoureux(se) de toi",
-    "difficulty": "hot",
-    "drinks": 6
-  },
-  {
-    "choix1": "essayer le tantra pendant une semaine",
-    "choix2": "ne faire que des quickies pendant une semaine",
-    "difficulty": "hot",
+    "choix2": "faire un rêve érotique bruyant dans l’avion",
     "drinks": 5
   },
   {
-    "choix1": "te faire filmer sans ton accord",
-    "choix2": "qu’un(e) ex partage une ancienne vidéo",
-    "difficulty": "hot",
-    "drinks": 10
+    "choix1": "sortir avec quelqu’un qui embrasse mal",
+    "choix2": "sortir avec quelqu’un qui fait mal l’amour",
+    "drinks": 4
   },
   {
-    "choix1": "découvrir que ton/ta partenaire a un compte OnlyFans",
-    "choix2": "qu’il/elle te propose d’en faire un en duo",
-    "difficulty": "hot",
-    "drinks": 7
+    "choix1": "rire sans pouvoir t’arrêter pendant l’acte",
+    "choix2": "t’endormir pendant l’acte",
+    "drinks": 4
   },
   {
-    "choix1": "avoir une aventure d’un soir avec un(e) inconnu(e)",
-    "choix2": "revoir un(e) ex pour une nuit",
-    "difficulty": "hot",
-    "drinks": 8
+    "choix1": "faire l’amour chez tes parents",
+    "choix2": "faire l’amour dans la chambre d’amis de ta belle-famille",
+    "drinks": 4
   },
   {
-    "choix1": "regarder un porno avec ton/ta partenaire",
-    "choix2": "jouer un scénario de film X ensemble",
-    "difficulty": "hot",
-    "drinks": 6
+    "choix1": "faire l’amour sur ton bureau au travail",
+    "choix2": "faire l’amour dans les toilettes d’un avion",
+    "drinks": 4
   },
   {
-    "choix1": "faire l’amour dans une tente pendant un festival",
-    "choix2": "dans une cabine d’essayage",
-    "difficulty": "hot",
+    "choix1": "donner ton nombre de conquêtes",
+    "choix2": "deviner le nombre de conquêtes de la personne en face",
+    "drinks": 3
+  },
+  {
+    "choix1": "jouer un scénario coquin en tenue de pompier",
+    "choix2": "jouer un scénario coquin en tenue de pilote",
+    "drinks": 3
+  },
+  {
+    "choix1": "faire l’amour face à un grand miroir",
+    "choix2": "faire l’amour les yeux bandés",
+    "drinks": 3
+  },
+  {
+    "choix1": "t’attacher à ton sex friend",
+    "choix2": "que ton sex friend s’attache à toi",
+    "drinks": 4
+  },
+  {
+    "choix1": "passer une semaine de tantra très lent",
+    "choix2": "passer une semaine de cinq minutes chrono",
+    "drinks": 3
+  },
+  {
+    "choix1": "découvrir que ton crush a un compte coquin",
+    "choix2": "que ton crush découvre ton compte coquin",
     "drinks": 5
   },
   {
-    "choix1": "être obligé de décrire en détail ta première fois",
-    "choix2": "entendre celle de ton/ta partenaire avec passion",
-    "difficulty": "hot",
-    "drinks": 7
+    "choix1": "avoir une aventure avec quelqu’un que tu ne reverras jamais",
+    "choix2": "revoir ton ex pour une seule nuit",
+    "drinks": 4
   },
   {
-    "choix1": "avoir des voisins bruyants pendant tes moments intimes",
-    "choix2": "être soi-même bruyant et déranger les voisins",
-    "difficulty": "hot",
-    "drinks": 6
+    "choix1": "faire l’amour dans une tente en plein festival",
+    "choix2": "faire l’amour dans une cabine d’essayage",
+    "drinks": 3
+  },
+  {
+    "choix1": "raconter ton dernier rencard en détail",
+    "choix2": "mimer ton dernier rencard sans parler",
+    "drinks": 5
+  },
+  {
+    "choix1": "avoir des voisins qui t’entendent",
+    "choix2": "avoir des voisins qui te notent",
+    "drinks": 4
   },
   {
     "choix1": "avoir un fantasme impossible à avouer",
-    "choix2": "que ton/ta partenaire t’avoue un fantasme gênant",
-    "difficulty": "hot",
-    "drinks": 7
+    "choix2": "entendre un fantasme très gênant sans réagir",
+    "drinks": 4
   },
   {
-    "choix1": "faire l’amour avec de la musique ridicule en fond",
-    "choix2": "faire l’amour en silence dans une bibliothèque",
-    "difficulty": "hot",
+    "choix1": "faire l’amour sur une musique ridicule",
+    "choix2": "faire l’amour en silence absolu",
+    "drinks": 3
+  },
+  {
+    "choix1": "faire un lap dance sur une chaise bancale",
+    "choix2": "recevoir un lap dance de la personne la plus maladroite ici",
+    "drinks": 4
+  },
+  {
+    "choix1": "envoyer un message sexy au mauvais contact",
+    "choix2": "recevoir un message sexy de ta belle-mère par erreur",
     "drinks": 6
   },
   {
-    "choix1": "faire un strip-tease improvisé",
-    "choix2": "faire un lap dance sur une chaise bancale",
-    "difficulty": "hot",
-    "drinks": 7
+    "choix1": "faire l’amour avec un commentateur sportif en fond",
+    "choix2": "faire l’amour avec des rires enregistrés en fond",
+    "drinks": 3
   },
   {
-    "choix1": "tomber sur une sextape de tes parents",
-    "choix2": "qu’ils tombent sur la tienne",
-    "difficulty": "hot",
-    "drinks": 10
+    "choix1": "avoir un GPS qui te guide pendant l’acte",
+    "choix2": "avoir des sous-titres au-dessus de la tête pendant l’acte",
+    "drinks": 3
   },
   {
-    "choix1": "envoyer un message sexuel au mauvais contact",
-    "choix2": "en recevoir un d’un numéro inconnu",
-    "difficulty": "hot",
-    "drinks": 8
+    "choix1": "dormir sans pyjama chez ta belle-famille",
+    "choix2": "te promener en serviette quand ta belle-famille arrive",
+    "drinks": 5
   },
   {
-    "choix1": "ne pouvoir faire l’amour que sur une playlist aléatoire",
-    "choix2": "avec une voix qui commente vos mouvements",
-    "difficulty": "hot",
-    "drinks": 7
+    "choix1": "sortir avec quelqu’un de très beau mais ennuyeux",
+    "choix2": "sortir avec quelqu’un de très drôle mais nul au lit",
+    "drinks": 3
   },
   {
-    "choix1": "avoir une voix qui te guide pendant l’acte",
-    "choix2": "avoir des sous-titres qui s’affichent au-dessus de ta tête",
-    "difficulty": "hot",
+    "choix1": "faire l’amour tous les jours, mais à heure fixe",
+    "choix2": "faire l’amour une fois par mois, mais inoubliable",
+    "drinks": 3
+  },
+  {
+    "choix1": "être un très bon coup dont personne ne parle",
+    "choix2": "être un mauvais coup que tout le monde croit génial",
+    "drinks": 4
+  },
+  {
+    "choix1": "sortir avec ton patron",
+    "choix2": "sortir avec le meilleur ami de ton ex",
+    "drinks": 5
+  },
+  {
+    "choix1": "embrasser quelqu’un qui a mangé de l’ail",
+    "choix2": "embrasser quelqu’un qui a oublié de se brosser les dents",
+    "drinks": 3
+  },
+  {
+    "choix1": "ne plus jamais avoir de préliminaires",
+    "choix2": "n’avoir plus que des préliminaires",
+    "drinks": 5
+  },
+  {
+    "choix1": "que ton ex note tes performances",
+    "choix2": "que ton ex raconte vos nuits à ton prochain rencard",
     "drinks": 6
   },
   {
-    "choix1": "partager une sextape avec ton/ta partenaire",
-    "choix2": "en faire une mais ne jamais la regarder",
-    "difficulty": "hot",
+    "choix1": "porter des sous-vêtements ridicules à un premier rencard",
+    "choix2": "arriver sans sous-vêtements et l’annoncer d’entrée",
+    "drinks": 4
+  },
+  {
+    "choix1": "avoir une marque de suçon à un entretien",
+    "choix2": "avoir une marque de suçon à un repas de famille",
+    "drinks": 4
+  },
+  {
+    "choix1": "te baigner sans maillot dans un lac glacé",
+    "choix2": "te baigner sans maillot devant une plage bondée",
+    "drinks": 4
+  },
+  {
+    "choix1": "faire l’amour dans une voiture trop petite",
+    "choix2": "faire l’amour dans un hamac",
+    "drinks": 3
+  },
+  {
+    "choix1": "dire « je t’aime » pendant la première nuit",
+    "choix2": "te tromper de prénom pendant la première nuit",
+    "drinks": 5
+  },
+  {
+    "choix1": "draguer uniquement avec des phrases ringardes",
+    "choix2": "draguer uniquement avec des emojis",
+    "drinks": 2
+  },
+  {
+    "choix1": "avoir un crush sur le partenaire d’un ami",
+    "choix2": "apprendre qu’un ami a un crush sur ton partenaire",
+    "drinks": 4
+  },
+  {
+    "choix1": "passer un an sans sexe",
+    "choix2": "passer un an sans téléphone",
+    "drinks": 4
+  },
+  {
+    "choix1": "ne plus jamais envoyer de message coquin",
+    "choix2": "ne plus jamais recevoir de message coquin",
+    "drinks": 3
+  },
+  {
+    "choix1": "briller au lit mais rater tes histoires d’amour",
+    "choix2": "vivre un grand amour mais t’ennuyer au lit",
+    "drinks": 3
+  },
+  {
+    "choix1": "avoir un rencard filmé pour la télé",
+    "choix2": "avoir un rencard avec tes parents à la table voisine",
+    "drinks": 4
+  },
+  {
+    "choix1": "utiliser du chocolat fondu au lit",
+    "choix2": "utiliser des glaçons au lit",
+    "drinks": 2
+  },
+  {
+    "choix1": "recevoir un massage qui dérape",
+    "choix2": "donner un massage qui dérape",
+    "drinks": 3
+  },
+  {
+    "choix1": "faire l’amour sous une pluie battante",
+    "choix2": "faire l’amour sur une plage pleine de sable",
+    "drinks": 3
+  },
+  {
+    "choix1": "tomber sur le profil de rencontre de ton ex",
+    "choix2": "que ton ex tombe sur ton profil et le lise en détail",
+    "drinks": 4
+  },
+  {
+    "choix1": "vivre une passion d’une semaine",
+    "choix2": "vivre une relation tranquille de dix ans",
+    "drinks": 3
+  },
+  {
+    "choix1": "révéler ton dernier rêve érotique",
+    "choix2": "révéler la dernière personne qui t’a fait craquer",
+    "drinks": 5
+  },
+  {
+    "choix1": "embrasser les yeux ouverts à chaque fois",
+    "choix2": "embrasser en faisant du bruit à chaque fois",
+    "drinks": 3
+  },
+  {
+    "choix1": "avoir un tatouage du prénom de ton ex",
+    "choix2": "que ton ex ait un énorme tatouage de ton visage",
+    "drinks": 4
+  },
+  {
+    "choix1": "n’avoir que des rencards le matin à 7 h",
+    "choix2": "n’avoir que des rencards à minuit passé",
+    "drinks": 2
+  },
+  {
+    "choix1": "sentir le poisson à chaque rencard",
+    "choix2": "avoir du persil entre les dents à chaque rencard",
+    "drinks": 3
+  },
+  {
+    "choix1": "faire semblant d’adorer",
+    "choix2": "dire franchement que c’était nul",
+    "drinks": 4
+  },
+  {
+    "choix1": "être la meilleure nuit de quelqu’un qui t’oublie",
+    "choix2": "être la pire nuit de quelqu’un qui en parle encore",
+    "drinks": 5
+  },
+  {
+    "choix1": "coucher avec ton crush une seule fois",
+    "choix2": "rester à vie dans la friendzone de ton crush",
+    "drinks": 5
+  },
+  {
+    "choix1": "que ton lit grince très fort",
+    "choix2": "que ton lit s’effondre au pire moment",
+    "drinks": 3
+  },
+  {
+    "choix1": "laisser tes voisins choisir la musique de vos nuits",
+    "choix2": "laisser l’enceinte lancer une chanson au hasard",
+    "drinks": 2
+  },
+  {
+    "choix1": "faire un jeu de rôle avec un script de trois pages",
+    "choix2": "improviser avec un accent imposé",
+    "drinks": 3
+  },
+  {
+    "choix1": "avoir un partenaire qui parle de son ex",
+    "choix2": "avoir un partenaire qui parle de sa mère",
+    "drinks": 4
+  },
+  {
+    "choix1": "oublier le prénom de ta conquête au réveil",
+    "choix2": "que ta conquête ait oublié ton prénom au réveil",
+    "drinks": 4
+  },
+  {
+    "choix1": "que ton rencard reste trois jours chez toi",
+    "choix2": "que ton rencard parte au milieu de la nuit",
+    "drinks": 3
+  },
+  {
+    "choix1": "montrer la dernière photo de ta galerie",
+    "choix2": "montrer ta dernière conversation de drague",
+    "drinks": 5
+  },
+  {
+    "choix1": "avoir un rencard parfait sans baiser d’adieu",
+    "choix2": "avoir un rencard catastrophique avec un baiser magique",
+    "drinks": 3
+  },
+  {
+    "choix1": "n’embrasser que sur la joue pendant un an",
+    "choix2": "n’embrasser que dans le cou pendant un an",
+    "drinks": 3
+  },
+  {
+    "choix1": "être célibataire avec plein d’aventures",
+    "choix2": "être en couple avec une seule folie par an",
+    "drinks": 4
+  },
+  {
+    "choix1": "porter une tenue très sexy à une soirée jeux de société",
+    "choix2": "porter un pyjama à une soirée très chic",
+    "drinks": 2
+  },
+  {
+    "choix1": "faire l’amour après un énorme repas",
+    "choix2": "faire l’amour avec une grosse gueule de bois",
+    "drinks": 3
+  },
+  {
+    "choix1": "que ton chat te fixe pendant l’acte",
+    "choix2": "que ton chien aboie pendant l’acte",
+    "drinks": 3
+  },
+  {
+    "choix1": "avoir une alerte publique à chaque fois que tu flirtes",
+    "choix2": "avoir une alerte publique à chaque râteau",
+    "drinks": 4
+  },
+  {
+    "choix1": "sortir avec quelqu’un de vingt centimètres de plus que toi",
+    "choix2": "sortir avec quelqu’un qui parle deux fois plus que toi",
+    "drinks": 2
+  },
+  {
+    "choix1": "envoyer un vocal sensuel au groupe d’amis",
+    "choix2": "envoyer un vocal sensuel au groupe du travail",
     "drinks": 6
   },
   {
-    "choix1": "dormir nu(e) chez tes beaux-parents",
-    "choix2": "qu’ils entrent par erreur dans ta chambre en pleine action",
-    "difficulty": "hot",
-    "drinks": 9
+    "choix1": "raconter ton pire râteau",
+    "choix2": "raconter ton plus gros mensonge pour séduire",
+    "drinks": 3
   },
   {
-    "choix1": "être filmé dans un moment intime par erreur",
-    "choix2": "entendre un ami raconter ton moment intime en soirée",
-    "difficulty": "hot",
-    "drinks": 8
+    "choix1": "recoucher avec ton ex le plus doué",
+    "choix2": "recoucher avec ton ex le plus drôle",
+    "drinks": 5
+  },
+  {
+    "choix1": "avoir un partenaire trop romantique",
+    "choix2": "avoir un partenaire pas romantique du tout",
+    "drinks": 2
+  },
+  {
+    "choix1": "te faire quitter par message",
+    "choix2": "te faire quitter en public",
+    "drinks": 4
+  },
+  {
+    "choix1": "faire l’amour avec tes chaussettes",
+    "choix2": "faire l’amour avec un bonnet",
+    "drinks": 2
+  },
+  {
+    "choix1": "savoir qui ici a déjà fantasmé sur toi",
+    "choix2": "savoir qui ici a menti ce soir",
+    "drinks": 5
+  },
+  {
+    "choix1": "avoir une panne le premier soir",
+    "choix2": "avoir un fou rire le premier soir",
+    "drinks": 4
+  },
+  {
+    "choix1": "choisir un seul endroit pour faire l’amour à vie",
+    "choix2": "choisir une seule position à vie",
+    "drinks": 4
   }
 ]

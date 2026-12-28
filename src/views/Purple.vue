@@ -1,577 +1,398 @@
 <template>
-  <div class="outer-container">
-    <div class="container">
-      <h1 class="title">Purple</h1>
-      <h2 class="question">{{ currentPlayer }}, fais ton pari !</h2>
-      <p v-if="betResult !== null" :class="['bet-result', betResult ? 'success' : 'failure']">
-        <template v-if="betResult"> Ça passe ! </template>
-        <template v-else>
-          <span v-if="currentBet === 'purple'">On part sur un double purple ?</span>
-          <span v-else-if="currentBet === 'double_purple'">On part sur un triple purple ?</span>
-          <span v-else>Raté...</span>
-        </template>
-      </p>
-      <div v-if="showAllCards" class="popup-overlay" @click.self="showAllCards = false">
-        <div class="popup">
-          <h3>Toutes les cartes</h3>
-          <div class="all-cards-container">
-            <Card
-              v-for="(card, cardIndex) in pile"
-              :key="cardIndex"
-              :value="card.value"
-              :color="card.color"
-              class="small-card"
-            />
-          </div>
-          <button class="close-popup-button" @click="showAllCards = false">Fermer</button>
-        </div>
-      </div>
-      <div class="pile">
-        <p class="pile-info">Cartes sur le tas : {{ pile.length }}</p>
-        <!-- Affiche le nombre total de cartes -->
-        <div class="cards-container">
-          <div class="cards-row">
-            <Card
-              v-for="(card, cardIndex) in pile.slice(-5)"
-              :key="cardIndex"
-              :value="card.value"
-              :color="card.color"
-            />
-          </div>
-        </div>
-        <button class="view-all-button" @click="showAllCards = true">Voir toutes les cartes</button>
-      </div>
-      <div class="buttons">
-        <div class="button-row">
-          <button
-            class="choice-button"
-            v-if="!(canDoublePurple || canTriplePurple || disabledPlay)"
-            @click="makeBet('noir')"
-          >
-            Noir
-          </button>
-          <button
-            class="choice-button"
-            v-if="!(canDoublePurple || canTriplePurple || disabledPlay)"
-            @click="makeBet('rouge')"
-          >
-            Rouge
-          </button>
-        </div>
+  <AppScreen title="Purple" back-label="Quitter" @back="quitGame(session.drinks)">
+    <h1 class="heading">Au tour de {{ currentPlayer }}</h1>
 
-        <div
-          class="button-row"
-          v-if="pile.length > 0 && !(canDoublePurple || canTriplePurple || disabledPlay)"
-        >
-          <button class="choice-button" @click="makeBet('plus')">Plus</button>
-          <button class="choice-button" @click="makeBet('moins')">Moins</button>
-        </div>
+    <button
+      class="pile"
+      :disabled="visiblePile.length === 0"
+      aria-label="Voir toutes les cartes du tas"
+      @click="showAllCards = true"
+    >
+      <span v-if="visiblePile.length === 0" class="empty">Le tas est vide. Lance-toi !</span>
+      <template v-else>
+        <span class="fan">
+          <Card v-for="card in lastCards" :key="card.id" :value="card.value" :suit="card.suit" />
+        </span>
+        <span class="count">
+          {{ visiblePile.length }} {{ visiblePile.length > 1 ? 'cartes' : 'carte' }} sur le tas
+        </span>
+      </template>
+    </button>
 
-        <div
-          class="button-row"
-          v-if="pile.length > 1 && !(canDoublePurple || canTriplePurple || disabledPlay)"
-        >
-          <button class="choice-button" @click="makeBet('interieur')">Intérieur</button>
-          <button class="choice-button" @click="makeBet('exterieur')">Extérieur</button>
-        </div>
+    <p class="message" role="status">{{ message }}</p>
 
-        <div class="button-row">
-          <button
-            class="choice-button"
-            v-if="!(canDoublePurple || canTriplePurple || disabledPlay)"
-            @click="makeBet('purple')"
-          >
-            Purple
-          </button>
-          <button class="choice-button" v-if="canDoublePurple" @click="makeBet('double_purple')">
-            Double Purple
-          </button>
-          <button class="choice-button" v-if="canTriplePurple" @click="makeBet('triple_purple')">
-            Triple Purple
-          </button>
-          <button
-            class="choice-button"
-            v-if="(canDoublePurple || canTriplePurple) && !disabledPlay"
-            @click="abend"
-          >
-            Abandonner mon purple
-          </button>
-        </div>
-        <div class="button-row">
-          <button
-            class="special-purple-button"
-            v-if="!disabledPlay"
-            @click="makeSpecialDoublePurple"
-          >
-            Double Spécial Purple
-          </button>
-        </div>
-      </div>
-      <div class="end-buttons">
-        <button
-          class="end-turn-button"
-          :disabled="pile.length < 3 || isBetInProgress || disabledPlay"
-          @click="endTurn"
-        >
-          Terminer le tour
-        </button>
-        <button class="quit-button" @click="handleQuitGame">Quitter le jeu</button>
-      </div>
+    <div v-if="phase === 'double' || phase === 'triple'" class="retry">
+      <button class="bet bet-purple" @click="makePurple">
+        Tenter le {{ phase }} purple
+        <small>2 cartes de plus, il faut autant de noires que de rouges</small>
+      </button>
+      <button class="bet" @click="lose">
+        Abandonner
+        <small>et boire {{ pile.length }} gorgées</small>
+      </button>
     </div>
-  </div>
+    <div v-else class="bets">
+      <button class="bet bet-black" :disabled="!canBet" @click="makeBet('noir')">Noir</button>
+      <button class="bet bet-red" :disabled="!canBet" @click="makeBet('rouge')">Rouge</button>
+      <button class="bet" :disabled="!canBet || pile.length < 1" @click="makeBet('plus')">
+        Plus
+      </button>
+      <button class="bet" :disabled="!canBet || pile.length < 1" @click="makeBet('moins')">
+        Moins
+      </button>
+      <button class="bet" :disabled="!canBet || pile.length < 2" @click="makeBet('interieur')">
+        Intérieur
+      </button>
+      <button class="bet" :disabled="!canBet || pile.length < 2" @click="makeBet('exterieur')">
+        Extérieur
+      </button>
+      <button class="bet bet-purple" :disabled="!canBet" @click="makePurple">
+        Purple <small>1 noire, 1 rouge</small>
+      </button>
+      <button class="bet bet-purple" :disabled="!canBet" @click="makeSpecialDoublePurple">
+        Double spécial <small>4 noires, 4 rouges</small>
+      </button>
+    </div>
+
+    <template #footer>
+      <button
+        class="btn btn-primary"
+        :disabled="!canBet || turnCards < MIN_CARDS_PER_TURN"
+        @click="endTurn"
+      >
+        {{ endTurnLabel }}
+      </button>
+    </template>
+
+    <AppDialog :open="showAllCards" @close="showAllCards = false">
+      <h2>Le tas</h2>
+      <div class="all-cards">
+        <Card v-for="(card, i) in visiblePile" :key="i" :value="card.value" :suit="card.suit" />
+      </div>
+      <button class="btn dialog-button" @click="showAllCards = false">Fermer</button>
+    </AppDialog>
+
+    <AppDialog :open="showPenalty" @close="clearPile">
+      <h2 class="penalty">
+        {{ currentPlayer }} boit {{ pile.length }} {{ pile.length > 1 ? 'gorgées' : 'gorgée' }}
+      </h2>
+      <button class="btn dialog-button" @click="clearPile">C’est bu !</button>
+    </AppDialog>
+  </AppScreen>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+<script setup lang="ts">
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { useGameStore } from '@/stores/useGameStore'
-import Card from '@/components/Card.vue'
 import { useGameUtils } from '@/utils/gameUtils'
+import { gameSession } from '@/utils/storage'
+import AppDialog from '@/components/AppDialog.vue'
+import AppScreen from '@/components/AppScreen.vue'
+import Card from '@/components/Card.vue'
 
-export default defineComponent({
-  name: 'PurpleView',
-  components: {
-    Card,
-  },
-  setup() {
-    const showAllCards = ref(false) // État pour afficher toutes les cartes
-    const gameStore = useGameStore()
-    const router = useRouter()
-    const { quitGame } = useGameUtils()
+defineOptions({ name: 'PurpleView' })
 
-    // Récupérer les joueurs
-    const players = ref(gameStore.players)
+type PlayingCard = { value: number; suit: string }
+// double / triple : purple raté, à retenter ou à abandonner ; perdu : la pénalité s'affiche
+type Phase = 'pari' | 'double' | 'triple' | 'perdu'
 
-    // État du jeu
-    const currentPlayerIndex = ref(0)
-    const currentPlayer = ref('')
-    const pile = ref<{ value: number; color: string }[]>([]) // Tas de cartes
-    const playerDrinks = ref<Record<string, number>>({}) // Gorgées par joueur
-    const isBetInProgress = ref(false) // Indicateur de pari en cours
-    const canDoublePurple = ref(false)
-    const canTriplePurple = ref(false)
-    const disabledPlay = ref(false)
-    const currentBet = ref('') // Type de pari en cours
+const MIN_CARDS_PER_TURN = 3
+const SUITS = ['♠', '♣', '♥', '♦']
 
-    // pari raté
-    const abend = () => {
-      betResult.value = false
-      const penalty = pile.value.length
-      playerDrinks.value[currentPlayer.value] =
-        (playerDrinks.value[currentPlayer.value] || 0) + penalty
+const { players } = useGameStore()
+const { quitGame } = useGameUtils('purple')
 
-      setTimeout(() => {
-        alert(`Tu bois ${penalty} gorgées !`) // Alerte pour le joueur
-        setTimeout(() => {
-          pile.value = []
-          betResult.value = null
-          isBetInProgress.value = false // Pari terminé après le délai
-          disabledPlay.value = false
-          canDoublePurple.value = false
-          canTriplePurple.value = false
-        }, 10)
-      }, 500)
-    }
-
-    // Résultat du pari
-    const betResult = ref<null | boolean>(null)
-
-    // Générer une carte aléatoire
-    const generateCard = () => {
-      const value = Math.floor(Math.random() * 13) + 1 // Valeurs de 1 à 13
-      const color = Math.random() < 0.5 ? 'noir' : 'rouge' // Couleur aléatoire
-      return { value, color }
-    }
-
-    // Charger une nouvelle carte
-    const drawCard = () => {
-      return generateCard()
-    }
-
-    // Vérifier le pari
-    const checkBet = (bet: string, newCard: { value: number; color: string }) => {
-      const lastCard = pile.value[pile.value.length - 2] // La carte précédente (avant la nouvelle carte)
-      const secondLastCard = pile.value[pile.value.length - 3] // La carte avant la précédente
-
-      switch (bet) {
-        case 'noir':
-          return newCard.color === 'noir'
-        case 'rouge':
-          return newCard.color === 'rouge'
-        case 'plus':
-          return lastCard && newCard.value > lastCard.value
-        case 'moins':
-          return lastCard && newCard.value < lastCard.value
-        case 'interieur':
-          return (
-            secondLastCard &&
-            lastCard &&
-            newCard.value > Math.min(lastCard.value, secondLastCard.value) &&
-            newCard.value < Math.max(lastCard.value, secondLastCard.value)
-          )
-        case 'exterieur':
-          return (
-            secondLastCard &&
-            lastCard &&
-            (newCard.value < Math.min(lastCard.value, secondLastCard.value) ||
-              newCard.value > Math.max(lastCard.value, secondLastCard.value))
-          )
-        default:
-          return false
-      }
-    }
-
-    // Faire un pari
-    const makeBet = (bet: string) => {
-      disabledPlay.value = true
-      currentBet.value = bet // Définir le type de pari en cours
-
-      if (bet === 'purple') {
-        const firstCard = drawCard()
-        const secondCard = drawCard()
-        pile.value.push(firstCard, secondCard)
-
-        if (firstCard.color !== secondCard.color) {
-          betResult.value = true
-          isBetInProgress.value = false
-          disabledPlay.value = false
-        } else {
-          canDoublePurple.value = true
-          betResult.value = false // Pari raté
-        }
-        return
-      } else if (bet === 'double_purple') {
-        const firstCard = drawCard()
-        const secondCard = drawCard()
-        pile.value.push(firstCard, secondCard)
-
-        const lastFourCards = pile.value.slice(-4)
-        const cptNoir = lastFourCards.filter((card) => card.color === 'noir').length
-        const cptRouge = lastFourCards.filter((card) => card.color === 'rouge').length
-
-        if (cptNoir === 0 || cptRouge === 0) {
-          abend()
-          return
-        }
-
-        if (cptNoir === cptRouge) {
-          betResult.value = true
-          isBetInProgress.value = false
-          disabledPlay.value = false
-          canDoublePurple.value = false
-        } else {
-          canDoublePurple.value = false
-          canTriplePurple.value = true
-          betResult.value = false // Pari raté
-        }
-        return
-      } else if (bet === 'triple_purple') {
-        const firstCard = drawCard()
-        const secondCard = drawCard()
-        pile.value.push(firstCard, secondCard)
-
-        const lastSixCards = pile.value.slice(-6)
-        const cptNoir = lastSixCards.filter((card) => card.color === 'noir').length
-        const cptRouge = lastSixCards.filter((card) => card.color === 'rouge').length
-
-        if (cptNoir === cptRouge) {
-          betResult.value = true
-          isBetInProgress.value = false
-          disabledPlay.value = false
-          canTriplePurple.value = false
-        } else {
-          abend()
-        }
-        return
-      }
-
-      const newCard = drawCard()
-      pile.value.push(newCard)
-
-      if (checkBet(bet, newCard)) {
-        betResult.value = true
-        isBetInProgress.value = false
-        disabledPlay.value = false
-      } else {
-        abend()
-      }
-    }
-
-    const makeSpecialDoublePurple = () => {
-      disabledPlay.value = true // Désactiver les autres actions pendant ce coup
-
-      // Tirer les 8 cartes
-      const firstFourCards = Array.from({ length: 4 }, drawCard)
-      const lastFourCards = Array.from({ length: 4 }, drawCard)
-
-      // Ajouter les 4 premières cartes d'un coup
-      pile.value.push(...firstFourCards)
-
-      // Afficher les 4 dernières cartes une par une avec un délai
-      const revealLastFourCards = async () => {
-        for (const card of lastFourCards) {
-          await new Promise((resolve) => setTimeout(resolve, 1000))
-          pile.value.push(card)
-        }
-
-        // Vérifier si le pari est réussi
-        const lastEightCards = pile.value.slice(-8)
-        const cptNoir = lastEightCards.filter((card) => card.color === 'noir').length
-        const cptRouge = lastEightCards.filter((card) => card.color === 'rouge').length
-
-        if (cptNoir === 4 && cptRouge === 4) {
-          // Pari réussi
-          betResult.value = true
-          isBetInProgress.value = false
-          disabledPlay.value = false
-        } else {
-          // Pari raté
-          abend()
-        }
-      }
-
-      revealLastFourCards()
-    }
-
-    // Terminer le tour
-    const endTurn = () => {
-      currentPlayerIndex.value = (currentPlayerIndex.value + 1) % players.value.length
-
-      currentPlayer.value = players.value[currentPlayerIndex.value]
-      betResult.value = null // Réinitialiser le résultat du pari
-    }
-
-    //Quitter le jeu
-    const handleQuitGame = () => {
-      quitGame(playerDrinks.value)
-    }
-
-    onMounted(() => {
-      if (players.value.length === 0) {
-        alert("Aucun joueur n'est sélectionné.")
-        router.push('/')
-        // players.value = ['a']
-      } else {
-        players.value.forEach((player) => {
-          playerDrinks.value[player] = 0
-        })
-        currentPlayer.value = players.value[currentPlayerIndex.value]
-      }
-    })
-
-    return {
-      showAllCards,
-      players,
-      currentPlayer,
-      pile,
-      abend,
-      makeBet,
-      makeSpecialDoublePurple,
-      endTurn,
-      handleQuitGame,
-      betResult,
-      isBetInProgress,
-      canDoublePurple,
-      canTriplePurple,
-      disabledPlay,
-      currentBet,
-    }
-  },
+// Sauvegardé pour reprendre la partie après un rafraîchissement
+const session = gameSession('purple', {
+  playerIndex: 0,
+  pile: [] as PlayingCard[],
+  turnCards: 0, // Cartes posées par le joueur pendant son tour
+  phase: 'pari' as Phase,
+  hasWon: false, // Le dernier pari est réussi
+  drinks: Object.fromEntries(players.map((player) => [player, 0])) as Record<string, number>,
 })
+
+const showAllCards = ref(false)
+const showPenalty = ref(false)
+const hiddenCards = ref(0) // Cartes tirées mais pas encore retournées à l'écran
+let timer: ReturnType<typeof setTimeout> | undefined
+
+const currentPlayer = computed(() => players[session.value.playerIndex])
+const pile = computed(() => session.value.pile)
+const visiblePile = computed(() => pile.value.slice(0, pile.value.length - hiddenCards.value))
+const lastCards = computed(() => visiblePile.value.map((card, id) => ({ ...card, id })).slice(-5))
+const phase = computed(() => session.value.phase)
+const turnCards = computed(() => session.value.turnCards)
+const canBet = computed(() => phase.value === 'pari' && hiddenCards.value === 0)
+
+const message = computed(() => {
+  if (hiddenCards.value > 0) return 'Suspense…'
+  switch (phase.value) {
+    case 'double':
+    case 'triple':
+      return 'Purple raté. Tu retentes ?'
+    case 'perdu':
+      return 'Raté !'
+    default:
+      return session.value.hasWon ? 'Ça passe !' : 'Fais ton pari'
+  }
+})
+
+const endTurnLabel = computed(() => {
+  const missing = MIN_CARDS_PER_TURN - turnCards.value
+  if (missing <= 0) return 'Passer la main'
+  return `Encore ${missing} ${missing > 1 ? 'cartes' : 'carte'} à jouer`
+})
+
+const isBlack = (card: PlayingCard) => card.suit === '♠' || card.suit === '♣'
+
+const generateCard = (): PlayingCard => ({
+  value: Math.floor(Math.random() * 13) + 1, // Valeurs de 1 à 13
+  suit: SUITS[Math.floor(Math.random() * SUITS.length)],
+})
+
+const drawCards = (count: number) => {
+  session.value.pile.push(...Array.from({ length: count }, generateCard))
+  session.value.turnCards += count
+}
+
+// Autant de noires que de rouges parmi les dernières cartes
+const isPurple = (count: number) => pile.value.slice(-count).filter(isBlack).length === count / 2
+
+const win = () => {
+  session.value.phase = 'pari'
+  session.value.hasWon = true
+}
+
+// Laisser le temps de voir la mauvaise carte avant d'annoncer la pénalité
+const announcePenalty = () => {
+  timer = setTimeout(() => {
+    navigator.vibrate?.(200)
+    showPenalty.value = true
+  }, 700)
+}
+
+const clearPile = () => {
+  showPenalty.value = false
+  session.value.pile = []
+  session.value.turnCards = 0
+  session.value.hasWon = false
+  session.value.phase = 'pari'
+}
+
+// Pari raté : les gorgées sont comptées tout de suite, même si le joueur quitte avant l'annonce
+const lose = () => {
+  if (phase.value === 'perdu') return
+  session.value.phase = 'perdu'
+  session.value.drinks[currentPlayer.value] += pile.value.length
+  if (hiddenCards.value === 0) announcePenalty()
+}
+
+// Vérifier le pari sur la dernière carte tirée
+const checkBet = (bet: string) => {
+  const [newCard, lastCard, secondLastCard] = pile.value.slice(-3).reverse()
+
+  switch (bet) {
+    case 'noir':
+      return isBlack(newCard)
+    case 'rouge':
+      return !isBlack(newCard)
+    case 'plus':
+      return newCard.value > lastCard.value
+    case 'moins':
+      return newCard.value < lastCard.value
+    case 'interieur':
+      return (
+        newCard.value > Math.min(lastCard.value, secondLastCard.value) &&
+        newCard.value < Math.max(lastCard.value, secondLastCard.value)
+      )
+    case 'exterieur':
+      return (
+        newCard.value < Math.min(lastCard.value, secondLastCard.value) ||
+        newCard.value > Math.max(lastCard.value, secondLastCard.value)
+      )
+    default:
+      return false
+  }
+}
+
+// Faire un pari sur une carte
+const makeBet = (bet: string) => {
+  if (!canBet.value) return
+  drawCards(1)
+  if (checkBet(bet)) win()
+  else lose()
+}
+
+// Purple, puis double et triple purple : deux cartes de plus à chaque tentative
+const makePurple = () => {
+  if (phase.value === 'double') {
+    drawCards(2)
+    const blackCount = pile.value.slice(-4).filter(isBlack).length
+    if (isPurple(4)) win()
+    else if (blackCount === 0 || blackCount === 4)
+      lose() // 4 cartes de la même couleur : le triple est impossible
+    else session.value.phase = 'triple'
+  } else if (phase.value === 'triple') {
+    drawCards(2)
+    if (isPurple(6)) win()
+    else lose()
+  } else if (canBet.value) {
+    drawCards(2)
+    if (isPurple(2)) win()
+    else session.value.phase = 'double'
+  }
+}
+
+// Retourner les cartes cachées une par une
+const revealCards = () => {
+  timer = setTimeout(() => {
+    hiddenCards.value--
+    if (hiddenCards.value > 0) revealCards()
+    else if (phase.value === 'perdu') announcePenalty()
+  }, 1000)
+}
+
+// 8 cartes : 4 d'un coup, puis 4 une par une
+const makeSpecialDoublePurple = () => {
+  if (!canBet.value) return
+  hiddenCards.value = 4
+  drawCards(8)
+  if (isPurple(8)) win()
+  else lose()
+  revealCards()
+}
+
+const endTurn = () => {
+  session.value.playerIndex = (session.value.playerIndex + 1) % players.length
+  session.value.turnCards = 0
+  session.value.hasWon = false
+}
+
+// Page rafraîchie juste après un pari raté
+if (phase.value === 'perdu') announcePenalty()
+
+onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
 <style scoped>
-.end-buttons {
+.heading {
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.pile {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.6rem;
+  min-height: 9.25rem;
+  margin: 0.5rem 0 0.4rem;
+  border-radius: 1.5rem;
+  background: rgba(42, 10, 66, 0.35);
+}
+
+.pile:disabled {
+  cursor: default;
+}
+
+/* Cartes en éventail serré : la dernière est entièrement visible */
+.fan {
   display: flex;
-  justify-content: center;
-  gap: 1rem; /* Espacement horizontal entre les boutons */
-  margin-top: 2rem; /* Espacement au-dessus des boutons */
 }
 
-.buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem; /* Espacement entre les lignes */
-  margin-top: 2rem; /* Ajouter un espace entre les cartes et les boutons */
+.fan .card + .card {
+  margin-left: -1rem;
 }
 
-.button-row {
-  display: flex;
-  justify-content: center;
-  gap: 1rem; /* Espacement entre les boutons */
+.fan .card {
+  animation: deal 0.22s ease-out;
 }
 
-.choice-button {
-  background-color: #4caf50;
-  color: white;
-  padding: 0.75rem 1.5rem;
-  border-radius: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition:
-    background-color 0.3s ease,
-    transform 0.3s ease;
-  border: none;
+@keyframes deal {
+  from {
+    transform: translateY(-2.5rem) rotate(8deg);
+    opacity: 0;
+  }
 }
 
-.choice-button:hover {
-  background-color: #66bb6a;
-  transform: scale(1.05);
-}
-
-.bet-result {
-  font-size: 1.5rem;
-  font-weight: bold;
-  margin-top: 1rem;
-}
-
-.bet-result.success {
-  color: #4caf50; /* Vert pour succès */
-}
-
-.bet-result.failure {
-  color: #f44336; /* Rouge pour échec */
-}
-
-.question {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  color: #f8bbd0;
-}
-
-.pile-info {
+.message {
+  min-height: 1.8rem;
+  margin-bottom: 0.4rem;
   font-size: 1.2rem;
-  margin-bottom: 1rem;
-}
-
-.cards-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  padding: 1rem;
-  gap: 1rem;
-  max-width: 100%; /* Limiter la largeur à celle du conteneur parent */
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 0.5rem;
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-.cards-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem; /* Espacement entre les cartes */
-}
-
-@media (max-width: 768px) {
-  .cards-container {
-    gap: 0.5rem;
-  }
-
-  .cards-row .card {
-    width: 60px;
-    height: 90px;
-  }
-}
-
-.special-purple-button {
-  background: linear-gradient(
-    45deg,
-    rgba(255, 0, 0, 0.8),
-    rgba(255, 165, 0, 0.8),
-    rgba(255, 255, 0, 0.8),
-    rgba(0, 128, 0, 0.8),
-    rgba(0, 0, 255, 0.8),
-    rgba(75, 0, 130, 0.8),
-    rgba(238, 130, 238, 0.8)
-  );
-  background-size: 300% 300%; /* Permet de déplacer le dégradé */
-  color: white;
-  padding: 0.75rem 2rem;
-  border-radius: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: transform 0.3s ease;
-  border: none;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
-}
-
-.special-purple-button:hover {
-  transform: scale(1.1);
-  animation: rainbow-move 2s infinite linear; /* Animation pour déplacer le dégradé */
-}
-
-@keyframes rainbow-move {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 100% 50%;
-  }
-}
-
-/* Styles pour la popup */
-.popup-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.7);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-}
-
-.popup {
-  background: white;
-  color: black;
-  padding: 2rem;
-  border-radius: 1rem;
-  max-width: 90%;
-  max-height: 80%;
-  overflow-y: auto;
+  font-weight: 700;
   text-align: center;
 }
 
-.all-cards-container {
+.bets,
+.retry {
+  display: grid;
+  gap: 0.5rem;
+  min-height: 14.75rem;
+}
+
+.bets {
+  grid-template-columns: 1fr 1fr;
+}
+
+.bet {
+  padding: 0.4rem 0.75rem;
+  border-radius: 1rem;
+  background: var(--voile);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.bet small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.bet:active:not(:disabled) {
+  filter: brightness(0.85);
+}
+
+.bet:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.bet-black {
+  background: var(--encre);
+}
+
+.bet-red {
+  background: var(--rouge);
+}
+
+.bet-purple {
+  background: #cda8ff;
+  color: var(--encre);
+}
+
+.all-cards {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
   justify-content: center;
+  gap: 0.4rem;
+  margin: 1rem 0;
 }
 
-.small-card {
-  width: 50px; /* Réduire la taille des cartes */
-  height: 70px;
+.all-cards .card {
+  zoom: 0.72;
 }
 
-.close-popup-button {
-  margin-top: 1rem;
-  background-color: #f44336;
-  color: white;
-  padding: 0.5rem 1rem;
-  border: none;
-  border-radius: 0.5rem;
-  cursor: pointer;
+.penalty {
+  margin-bottom: 1.25rem;
+  font-size: 1.8rem;
+  font-weight: 800;
 }
 
-.close-popup-button:hover {
-  background-color: #e57373;
-}
-
-.view-all-button {
-  margin-top: 1rem;
-  background-color: #4caf50;
-  color: white;
-  padding: 0.5rem 1rem;
-  border: none;
-  border-radius: 0.5rem;
-  cursor: pointer;
-}
-
-.view-all-button:hover {
-  background-color: #66bb6a;
+.dialog-button {
+  background: var(--encre);
+  color: var(--mousse);
 }
 </style>
