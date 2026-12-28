@@ -1,0 +1,60 @@
+name: Publier le site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # bouton « Run workflow » dans l'onglet Actions
+
+# Une seule publication à la fois, dans l'ordre des envois
+concurrency:
+  group: publier
+  cancel-in-progress: false
+
+permissions:
+  contents: write # pousser sur gh-pages
+  pages: write # demander la mise à jour du site
+
+jobs:
+  publier:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # Si une de ces étapes échoue, les suivantes ne sont pas lancées : rien n'est publié
+      - name: Typage
+        run: npm run type-check
+      - name: Lint
+        run: npm run lint-check
+      - name: Construction
+        run: npm run build-only
+
+      - name: Publication sur gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          touch dist/.nojekyll
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          git fetch --depth=1 origin gh-pages
+          parent=$(git rev-parse FETCH_HEAD)
+          export GIT_INDEX_FILE="$RUNNER_TEMP/index-site"
+          git --work-tree=dist add --all --force .
+          tree=$(git write-tree)
+
+          if [ "$tree" != "$(git rev-parse "$parent^{tree}")" ]; then
+            commit=$(git commit-tree "$tree" -p "$parent" -m "publication de ${GITHUB_SHA::7}")
+            git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "$commit:refs/heads/gh-pages"
+          fi
+
+          # Un envoi fait par un workflow ne met pas le site à jour tout seul : il faut le demander
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

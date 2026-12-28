@@ -12,6 +12,7 @@
     "lint:oxlint": "oxlint . --fix -D correctness --ignore-path .gitignore",
     "lint:eslint": "eslint . --fix",
     "lint": "run-s lint:*",
+    "lint-check": "oxlint . -D correctness --ignore-path .gitignore && eslint .",
     "format": "prettier --write src/"
   },
   "dependencies": {
