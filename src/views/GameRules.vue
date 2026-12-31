@@ -40,12 +40,16 @@
     </template>
 
     <template #footer>
-      <button class="btn btn-primary" @click="startGame(game.path)">Lancer la partie</button>
+      <button v-if="missingPlayers" class="btn btn-primary" @click="router.push('/')">
+        Il faut être au moins {{ game.minPlayers }} : ajouter un joueur
+      </button>
+      <button v-else class="btn btn-primary" @click="startGame(game.path)">Lancer la partie</button>
     </template>
   </AppScreen>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRoute, useRouter } from 'vue-router'
 import { findGame } from '@/games'
@@ -57,10 +61,11 @@ const ROUND_OPTIONS = [5, 10, 20]
 
 const router = useRouter()
 const gameStore = useGameStore()
-const { difficulty, rounds } = storeToRefs(gameStore)
+const { difficulty, rounds, players } = storeToRefs(gameStore)
 
 const game = findGame(useRoute().query.gameName)
 if (!game) router.replace('/game-modes')
+const missingPlayers = computed(() => players.value.length < (game?.minPlayers ?? 1))
 
 const startGame = (path: string) => {
   clearGameSessions()

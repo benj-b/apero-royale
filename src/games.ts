@@ -7,6 +7,7 @@ export type Game = {
   rules: string[]
   path: string
   roundUnit?: string // Présent si on choisit la difficulté et la durée
+  minPlayers?: number // 1 par défaut
 }
 
 export const games: Game[] = [
@@ -15,14 +16,14 @@ export const games: Game[] = [
     name: 'Tu préfères ?',
     emoji: '🤔',
     color: '#ffe14d',
-    tagline: 'Deux options terribles. Choisis, ou bois.',
+    tagline: 'Votez tous ensemble. La minorité boit.',
     rules: [
-      'Chacun son tour, le joueur affiché lit ses deux options à voix haute.',
-      'Il touche celle qu’il préfère, et il assume.',
-      'Impossible de trancher ? Il boit le nombre de gorgées affiché.',
+      'Lisez les deux options à voix haute et comptez jusqu’à trois.',
+      'Votez tous en même temps : pouce en haut pour celle du haut, pouce en bas pour celle du bas.',
+      'La minorité boit. Égalité ? Tout le monde boit. Unanimité ? Personne.',
     ],
     path: '/tu-preferes',
-    roundUnit: 'tours',
+    roundUnit: 'questions',
   },
   {
     id: 'je-nai-jamais',
@@ -51,6 +52,65 @@ export const games: Game[] = [
     ],
     path: '/plus-susceptible',
     roundUnit: 'phrases',
+  },
+  {
+    id: 'la-course',
+    name: 'La Course',
+    emoji: '🐎',
+    color: '#c4ee6b',
+    tagline: 'Quatre chevaux, vos gorgées en jeu.',
+    rules: [
+      'Chacun mise de 1 à 5 gorgées sur un cheval.',
+      'Chaque carte tirée fait avancer le cheval de son symbole. Aux obstacles, elle le fait reculer.',
+      'Mauvais cheval ? Tu bois ta mise.',
+      'Bon cheval ? Tu la distribues.',
+    ],
+    path: '/la-course',
+    minPlayers: 2,
+  },
+  {
+    id: 'le-roi',
+    name: 'Le Roi',
+    emoji: '👑',
+    color: '#ffeccb',
+    tagline: 'Une carte, une règle. Gare au quatrième roi.',
+    rules: [
+      'Posez un verre vide au milieu de la table.',
+      'Chacun son tour, tire une carte et applique sa règle.',
+      'Les trois premiers rois versent un peu de leur verre au milieu.',
+      'Le quatrième boit tout, et la partie s’arrête.',
+    ],
+    path: '/le-roi',
+    minPlayers: 2,
+  },
+  {
+    id: 'duel-reflexe',
+    name: 'Duel réflexe',
+    emoji: '⚡',
+    color: '#8fcfff',
+    tagline: 'Face à face. Le plus lent boit.',
+    rules: [
+      'Posez le téléphone à plat entre les deux joueurs affichés, chacun sa moitié d’écran.',
+      'Quand l’écran passe au vert, tapez ! Le plus lent boit 2 gorgées.',
+      'Taper trop tôt coûte 4 gorgées. Méfiez-vous de l’orange.',
+    ],
+    path: '/duel-reflexe',
+    minPlayers: 2,
+  },
+  {
+    id: 'partage-trahison',
+    name: 'Partage ou trahison',
+    emoji: '🤝',
+    color: '#ff9482',
+    tagline: 'Promets tout. Tiens parole, ou pas.',
+    rules: [
+      'Deux joueurs négocient devant tout le monde, puis choisissent en secret.',
+      'Deux partages : ils se répartissent les gorgées.',
+      'Une trahison : le trahi boit tout.',
+      'Deux trahisons : chacun boit tout.',
+    ],
+    path: '/partage-trahison',
+    minPlayers: 2,
   },
   {
     id: 'purple',

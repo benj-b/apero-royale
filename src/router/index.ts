@@ -8,6 +8,11 @@ import GameRules from '@/views/GameRules.vue'
 import WheelOfDestiny from '@/views/WheelOfDestiny.vue'
 import JeNaiJamais from '@/views/JeNaiJamais.vue'
 import PlusSusceptible from '@/views/PlusSusceptible.vue'
+import LaCourse from '@/views/LaCourse.vue'
+import LeRoi from '@/views/LeRoi.vue'
+import DuelReflexe from '@/views/DuelReflexe.vue'
+import PartageTrahison from '@/views/PartageTrahison.vue'
+import { games } from '@/games'
 import { useGameStore } from '@/stores/useGameStore'
 
 const router = createRouter({
@@ -60,6 +65,26 @@ const router = createRouter({
       component: PlusSusceptible,
     },
     {
+      path: '/la-course',
+      name: 'LaCourse',
+      component: LaCourse,
+    },
+    {
+      path: '/le-roi',
+      name: 'LeRoi',
+      component: LeRoi,
+    },
+    {
+      path: '/duel-reflexe',
+      name: 'DuelReflexe',
+      component: DuelReflexe,
+    },
+    {
+      path: '/partage-trahison',
+      name: 'PartageTrahison',
+      component: PartageTrahison,
+    },
+    {
       path: '/:pathMatch(.*)*',
       redirect: '/',
     },
@@ -70,7 +95,11 @@ const router = createRouter({
 // Tout se joue avec des joueurs, sauf l'accueil (où on les saisit) et le récap
 router.beforeEach((to) => {
   const needsPlayers = !['Accueil', 'RecapEndGame'].includes(String(to.name))
-  if (needsPlayers && useGameStore().players.length === 0) return '/'
+  const playerCount = useGameStore().players.length
+  if (needsPlayers && playerCount === 0) return '/'
+
+  const game = games.find(({ path }) => path === to.path)
+  if (game?.minPlayers && playerCount < game.minPlayers) return '/'
 })
 
 export default router

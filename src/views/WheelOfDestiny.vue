@@ -41,11 +41,12 @@ import { useRouter } from 'vue-router'
 import actions from '@/assets/roue_actions.json'
 import { games } from '@/games'
 import { useGameStore } from '@/stores/useGameStore'
-import { shuffle } from '@/utils/shuffle'
+import { useDeck } from '@/utils/deck'
 import AppScreen from '@/components/AppScreen.vue'
 
 const router = useRouter()
 const { players } = useGameStore()
+const { draw, markSeen } = useDeck('wheel-of-destiny', actions)
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const duration = reducedMotion ? 0 : 3000
@@ -87,8 +88,9 @@ const spin = () => {
   rotation.value = fullTurns * 360 - index * step + offset
 
   timer = setTimeout(() => {
-    if (deck.length === 0) deck = shuffle(actions)
-    action.value = deck.pop()!
+    if (deck.length === 0) deck = draw()
+    action.value = deck.shift()!
+    markSeen(action.value)
     player.value = players[index]
     isSpinning.value = false
     navigator.vibrate?.(80)
